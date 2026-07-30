@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quant Watchlist Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js">
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0e17;
+            color: #e8edf5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 24px;
+            border-left: 3px solid #60a5fa;
+            padding-left: 14px;
+        }
+        .subtitle span {
+            color: #f59e0b;
+            -webkit-text-fill-color: #f59e0b;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+        .metric-card {
+            background: #141e2b;
+            border-radius: 12px;
+            padding: 16px 20px;
+            border: 1px solid #1e2d3d;
+            transition: border-color 0.2s;
+        }
+        .metric-card:hover {
+            border-color: #33485d;
+        }
+        .metric-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .metric-value.positive {
+            color: #4ade80;
+        }
+        .metric-value.negative {
+            color: #f87171;
+        }
+        .metric-value.neutral {
+            color: #fbbf24;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .chart-card {
+            background: #141e2b;
+            border-radius: 12px;
+            padding: 18px 20px 14px;
+            border: 1px solid #1e2d3d;
+        }
+        .chart-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #c8d2e0;
+        }
+        .chart-card.full {
+            grid-column: 1 / -1;
+        }
+        .chart-container {
+            position: relative;
+            height: 220px;
+        }
+        .chart-container.tall {
+            height: 280px;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .sector-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+            justify-content: center;
+        }
+        .sector-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #c8d2e0;
+        }
+        .sector-legend-item .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 18px;
+            border-top: 1px solid #1e2d3d;
+            font-size: 12px;
+            color: #64748b;
+            text-align: center;
+        }
+        .footer .warning {
+            color: #f59e0b;
+            font-weight: 500;
+        }
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+            .metric-value {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Quant Watchlist Dashboard</h1>
+        <div class="subtitle">
+            10 high-conviction picks · July 2026 – July 2027 &nbsp;·&nbsp;
+            <span>⚠️ Educational purposes only — not financial advice</span>
+        </div>
+
+        <div class="metrics-grid" id="metricsGrid"></div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>📈 Cumulative Return: Portfolio vs SPY</h3>
+                <div class="chart-container"><canvas id="cumReturnChart"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <h3>📉 Worst Drawdown by Stock</h3>
+                <div class="chart-container"><canvas id="drawdownChart"></canvas></div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card full">
+                <h3>🔗 Correlation Heatmap</h3>
+                <div class="chart-container tall"><canvas id="heatmapChart"></canvas></div>
+            </div>
+        </div>
+
+        <div class="two-col">
+            <div class="chart-card">
+                <h3>🧩 Sector Weightings</h3>
+                <div class="chart-container"><canvas id="sectorChart"></canvas></div>
+                <div class="sector-legend" id="sectorLegend"></div>
+            </div>
+            <div class="chart-card">
+                <h3>📊 Rolling Sharpe Ratio (63-day)</h3>
+                <div class="chart-container"><canvas id="sharpeChart"></canvas></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="warning">⚠️ This is for educational purposes only. Not financial advice. 100% win rates do not exist.</span>
+            <br />
+            Data pre-downloaded via yfinance · Dashboard built with Chart.js
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // LOAD DATA
+        // ============================================================
+        async function loadData() {
+            const res = await fetch('portfolio_data.json');
+            return res.json();
+        }
+
+        function formatPct(v) {
+            return (v * 100).toFixed(2) + '%';
+        }
+
+        function formatNum(v, d) {
+            return v.toFixed(d);
+        }
+
+        // ============================================================
+        // COLOR PALETTE
+        // ============================================================
+        const COLORS = {
+            portfolio: '#60a5fa',
+            benchmark: '#f87171',
+            sectors: ['#3b82f6', '#22c55e', '#ef4444', '#f59e0b', '#8b5cf6', '#ec4899'],
+            drawdown: ['#f87171', '#fbbf24', '#4ade80']
+        };
+
+        // ============================================================
+        // RENDER METRICS
+        // ============================================================
+        function renderMetrics(data) {
+            const p = data.portfolio_metrics;
+            const b = data.benchmark_metrics;
+            const grid = document.getElementById('metricsGrid');
+
+            const metrics = [
+                { label: 'Portfolio CAGR', value: p.cagr, fmt: formatPct },
+                { label: 'SPY CAGR', value: b.cagr, fmt: formatPct },
+                { label: 'Portfolio Sharpe', value: p.sharpe, fmt: v => v.toFixed(2) },
+                { label: 'SPY Sharpe', value: b.sharpe, fmt: v => v.toFixed(2) },
+                { label: 'Portfolio Max DD', value: p.max_drawdown, fmt: formatPct, neg: true },
+                { label: 'SPY Max DD', value: b.max_drawdown, fmt: formatPct, neg: true },
+            ];
+
+            metrics.forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'metric-card';
+                const val = m.value;
+                let cls = 'metric-value neutral';
+                if (val > 0 && !m.neg) cls = 'metric-value positive';
+                else if (val < 0 && m.neg) cls = 'metric-value negative';
+                else if (val < 0 && !m.neg) cls = 'metric-value negative';
+                card.innerHTML = `
+                    <div class="metric-label">${m.label}</div>
+                    <div class="${cls}">${m.fmt(val)}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ============================================================
+        // CUMULATIVE RETURN CHART
+        // ============================================================
+        function renderCumReturn(data, ctx) {
+            const dates = data.dates;
+            const port = data.portfolio_cum;
+            const bench = data.benchmark_cum;
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Portfolio (Equal-Weight)',
+                        data: port,
+                        borderColor: COLORS.portfolio,
+                        backgroundColor: 'rgba(96, 165, 250, 0.08)',
+                        fill: true,
+                        tension: 0.2,
+                        pointRadius: 0,
+                        borderWidth: 2,
+                    }, {
+                        label: 'SPY Benchmark',
+                        data: bench,
+                        borderColor: COLORS.benchmark,
+                        borderDash: [6, 4],
+                        tension: 0.2,
+                        pointRadius: 0,
+                        borderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#c8d2e0', boxWidth: 14, padding: 12 } },
+                    },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', maxTicksLimit: 12 } },
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#94a3b8', callback: v => (v * 100).toFixed(0) + '%' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // DRAWDOWN CHART
+        // ============================================================
+        function renderDrawdown(data, ctx) {
+            const dd = data.stock_drawdowns;
+            const sorted = Object.entries(dd).sort((a, b) => a[1] - b[1]);
+            const tickers = sorted.map(x => x[0]);
+            const values = sorted.map(x => x[1]);
+
+            const colors = values.map(v =>
+                v < -0.30 ? '#f87171' : v < -0.20 ? '#fbbf24' : '#4ade80'
+            );
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: tickers,
+                    datasets: [{
+                        label: 'Max Drawdown',
+                        data: values,
+                        backgroundColor: colors,
+                        borderColor: colors.map(c => c),
+                        borderWidth: 1,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#94a3b8', callback: v => (v * 100).toFixed(0) + '%' },
+                            min: -0.55,
+                            max: 0.02,
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { color: '#94a3b8', font: { size: 11 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // CORRELATION HEATMAP (using Chart.js matrix-like approach)
+        // ============================================================
+        function renderHeatmap(data, ctx) {
+            const matrix = data.correlation_matrix;
+            const tickers = data.correlation_tickers;
+
+            // Flatten for a scatter/heatmap grid
+            const flatData = [];
+            const colors = [];
+            for (let i = 0; i < matrix.length; i++) {
+                for (let j = 0; j < matrix[i].length; j++) {
+                    if (i < j) {
+                        flatData.push({
+                            x: j,
+                            y: i,
+                            v: matrix[i][j]
+                        });
+                        const v = matrix[i][j];
+                        let c = 'rgba(255,255,255,0.3)';
+                        if (v > 0.7) c = 'rgba(34,197,94,0.7)';
+                        else if (v > 0.4) c = 'rgba(251,191,36,0.7)';
+                        else if (v > 0.2) c = 'rgba(251,146,60,0.7)';
+                        else c = 'rgba(248,113,113,0.7)';
+                        colors.push(c);
+                    }
+                }
+            }
+
+            // Use a bubble chart for heatmap-like visualization
+            const labels = tickers;
+            const size = 18;
+            const bubbleData = [];
+            for (let i = 0; i < matrix.length; i++) {
+                for (let j = 0; j < matrix[i].length; j++) {
+                    if (i < j) {
+                        const v = matrix[i][j];
+                        let bg = 'rgba(100,200,100,0.6)';
+                        if (v > 0.7) bg = 'rgba(34,197,94,0.8)';
+                        else if (v > 0.4) bg = 'rgba(251,191,36,0.7)';
+                        else if (v > 0.2) bg = 'rgba(251,146,60,0.7)';
+                        else bg = 'rgba(248,113,113,0.6)';
+                        bubbleData.push({
+                            x: j,
+                            y: i,
+                            r: Math.abs(v) * 15 + 5,
+                            v: v,
+                            bg: bg
+                        });
+                    }
+                }
+            }
+
+            // Draw heatmap as custom chart using canvas directly
+            const canvas = ctx;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const W = canvas.width || rect.width || 400;
+            const H = canvas.height || rect.height || 280;
+
+            // Simple fallback: render text-based correlation matrix
+            // For a proper heatmap, we use a simpler approach: draw squares
+            const cellSize = Math.min(W / (matrix.length + 0.5), H / (matrix.length + 0.5));
+            const offsetX = (W - cellSize * matrix.length) / 2;
+            const offsetY = (H - cellSize * matrix.length) / 2;
+
+            const ctx2 = canvas.getContext('2d');
+            ctx2.clearRect(0, 0, W, H);
+
+            // Draw squares
+            for (let i = 0; i < matrix.length; i++) {
+                for (let j = 0; j < matrix.length; j++) {
+                    const v = matrix[i][j];
+                    const x = offsetX + j * cellSize;
+                    const y = offsetY + i * cellSize;
+
+                    // Color based on correlation
+                    let r = 50,
+                        g = 50,
+                        b = 50;
+                    if (v > 0.7) { r = 34;
+                        g = 197;
+                        b = 94; } else if (v > 0.4) { r = 251;
+                        g = 191;
+                        b = 36; } else if (v > 0.2) { r = 251;
+                        g = 146;
+                        b = 60; } else if (v > 0) { r = 248;
+                        g = 113;
+                        b = 113; } else { r = 100;
+                        g = 100;
+                        b = 150; }
+
+                    const alpha = Math.min(0.85, 0.3 + Math.abs(v) * 0.6);
+                    ctx2.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+                    ctx2.fillRect(x, y, cellSize - 1, cellSize - 1);
+
+                    // Text
+                    if (i < j) {
+                        ctx2.fillStyle = '#e8edf5';
+                        ctx2.font = `${Math.min(cellSize * 0.35, 11)}px sans-serif`;
+                        ctx2.textAlign = 'center';
+                        ctx2.textBaseline = 'middle';
+                        ctx2.fillText(v.toFixed(2), x + cellSize / 2, y + cellSize / 2);
+                    }
+                }
+            }
+
+            // Labels
+            ctx2.fillStyle = '#94a3b8';
+            ctx2.font = '10px sans-serif';
+            ctx2.textAlign = 'center';
+            ctx2.textBaseline = 'top';
+            for (let j = 0; j < matrix.length; j++) {
+                const x = offsetX + j * cellSize + cellSize / 2;
+                ctx2.fillText(tickers[j], x, offsetY + matrix.length * cellSize + 4);
+            }
+            ctx2.textAlign = 'right';
+            ctx2.textBaseline = 'middle';
+            for (let i = 0; i < matrix.length; i++) {
+                const y = offsetY + i * cellSize + cellSize / 2;
+                ctx2.fillText(tickers[i], offsetX - 4, y);
+            }
+
+            // Note: For full Chart.js integration, consider using chartjs-chart-matrix plugin
+            // This is a simplified canvas rendering for self-contained deployment
+        }
+
+        // ============================================================
+        // SECTOR PIE CHART
+        // ============================================================
+        function renderSectorChart(data, ctx) {
+            const sectors = data.sectors;
+            const counts = {};
+            Object.values(sectors).forEach(s => { counts[s] = (counts[s] || 0) + 1; });
+            const labels = Object.keys(counts);
+            const values = Object.values(counts);
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: ['#3b82f6', '#22c55e', '#ef4444', '#f59e0b', '#8b5cf6'],
+                        borderColor: '#141e2b',
+                        borderWidth: 3,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                    },
+                    cutout: '55%',
+                }
+            });
+
+            // Legend
+            const legendEl = document.getElementById('sectorLegend');
+            const sectorColors = ['#3b82f6', '#22c55e', '#ef4444', '#f59e0b', '#8b5cf6'];
+            legendEl.innerHTML = labels.map((l, i) =>
+                `<div class="sector-legend-item">
+                    <span class="dot" style="background:${sectorColors[i % sectorColors.length]}"></span>
+                    ${l} (${values[i]})
+                </div>`
+            ).join('');
+        }
+
+        // ============================================================
+        // ROLLING SHARPE CHART
+        // ============================================================
+        function renderSharpe(data, ctx) {
+            // Calculate rolling Sharpe from price data
+            const dates = data.dates;
+            const prices = data.prices;
+            const portPrices = data.prices['MSFT']; // placeholder - we'll compute from portfolio
+
+            // Since we don't have pre-computed rolling Sharpe in JSON, we compute from cumulative returns
+            const portCum = data.portfolio_cum;
+            const benchCum = data.benchmark_cum;
+
+            // Convert cumulative to daily returns
+            const portRet = [];
+            const benchRet = [];
+            for (let i = 1; i < portCum.length; i++) {
+                portRet.push(portCum[i] / portCum[i - 1] - 1);
+                benchRet.push(benchCum[i] / benchCum[i - 1] - 1);
+            }
+
+            const window = 63;
+            const sharpePort = [];
+            const sharpeBench = [];
+            const labels = [];
+
+            for (let i = window; i < portRet.length; i++) {
+                const sliceP = portRet.slice(i - window, i);
+                const sliceB = benchRet.slice(i - window, i);
+                const sp = (mean(sliceP) * 252) / (std(sliceP) * Math.sqrt(252));
+                const sb = (mean(sliceB) * 252) / (std(sliceB) * Math.sqrt(252));
+                sharpePort.push(isFinite(sp) ? sp : 0);
+                sharpeBench.push(isFinite(sb) ? sb : 0);
+                labels.push(dates[i]);
+            }
+
+            function mean(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
+
+            function std(arr) {
+                const m = mean(arr);
+                return Math.sqrt(arr.reduce((a, b) => a + (b - m) ** 2, 0) / arr.length);
+            }
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Portfolio',
+                        data: sharpePort,
+                        borderColor: COLORS.portfolio,
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        tension: 0.2,
+                    }, {
+                        label: 'SPY',
+                        data: sharpeBench,
+                        borderColor: COLORS.benchmark,
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        tension: 0.2,
+                        borderDash: [6, 4],
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#c8d2e0', boxWidth: 14, padding: 12 } },
+                    },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', maxTicksLimit: 10 } },
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#94a3b8' },
+                            min: -2,
+                            max: 6,
+                        }
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        loadData().then(data => {
+            renderMetrics(data);
+            renderCumReturn(data, document.getElementById('cumReturnChart').getContext('2d'));
+            renderDrawdown(data, document.getElementById('drawdownChart').getContext('2d'));
+            renderHeatmap(data, document.getElementById('heatmapChart'));
+            renderSectorChart(data, document.getElementById('sectorChart').getContext('2d'));
+            renderSharpe(data, document.getElementById('sharpeChart').getContext('2d'));
+        }).catch(err => {
+            console.error('Failed to load data:', err);
+            document.body.innerHTML += `
+                <div style="background:#1e2d3d;padding:20px;border-radius:12px;margin-top:20px;color:#f87171;">
+                    ⚠️ Failed to load portfolio_data.json. 
+                    Run the Python script with PRELOAD_DATA=True first.
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
