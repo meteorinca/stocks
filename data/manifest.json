@@ -1,0 +1,12 @@
+{
+  "default": "portfolio_data.json",
+  "datasets": [
+    {
+      "id": "default_watchlist",
+      "name": "Quant Watchlist (10 Stocks)",
+      "file": "portfolio_data.json",
+      "tickers": ["MU", "ON", "VRT", "DELL", "MSFT", "DOCN", "MLI", "GIC", "BSX", "NFLX"],
+      "created_at": "2026-07-31"
+    }
+  ]
+}
