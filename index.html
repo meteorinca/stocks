@@ -28,6 +28,7 @@
             --accent-red: #dc2626;
             --accent-green: #16a34a;
             --accent-amber: #d97706;
+            --accent-purple: #9333ea;
             --pill-dark: #1e293b;
             --pill-dark-text: #e2e8f0;
             --pill-blue: #dbeafe;
@@ -56,7 +57,7 @@
         }
 
         .dashboard-container {
-            max-width: 1400px;
+            max-width: 1440px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
@@ -182,6 +183,117 @@
         }
 
         /* ============================================================
+           FILTER & STRATEGY CONTROL BAR
+           ============================================================ */
+        .filter-strategy-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-label {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--text-muted);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .btn-group {
+            display: flex;
+            align-items: center;
+            background: #e2e8f0;
+            border-radius: 8px;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--accent-blue);
+            color: #ffffff;
+            box-shadow: 0 1px 4px rgba(37,99,235,0.3);
+        }
+
+        .filter-select {
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-primary);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .ticker-pills-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .ticker-pill-toggle {
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 4px 10px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .ticker-pill-toggle.active {
+            background: var(--pill-blue);
+            color: var(--pill-blue-text);
+            border-color: #bfdbfe;
+        }
+
+        .ticker-pill-toggle.inactive {
+            background: #f1f5f9;
+            color: #94a3b8;
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        /* ============================================================
            CARD & GRID LAYOUTS
            ============================================================ */
         .card {
@@ -254,7 +366,7 @@
         }
 
         .pnl-amount {
-            font-size: 38px;
+            font-size: 36px;
             font-weight: 800;
             color: var(--text-primary);
             letter-spacing: -0.5px;
@@ -263,14 +375,14 @@
         .pnl-tags {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
         .tag-pill {
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
-            padding: 4px 10px;
+            padding: 4px 8px;
             border-radius: 6px;
             background: #e2e8f0;
             color: #334155;
@@ -279,6 +391,11 @@
         .tag-pill.highlight {
             background: var(--pill-blue);
             color: var(--pill-blue-text);
+        }
+
+        .tag-pill.green {
+            background: var(--pill-green);
+            color: var(--pill-green-text);
         }
 
         .sub-stats-row {
@@ -325,7 +442,7 @@
         }
 
         .multiplier-val {
-            font-size: 42px;
+            font-size: 40px;
             font-weight: 800;
             color: var(--text-primary);
         }
@@ -337,9 +454,9 @@
         }
 
         .win-chart-box {
-            height: 60px;
+            height: 65px;
             width: 100%;
-            margin: 8px 0;
+            margin: 6px 0;
         }
 
         .win-details {
@@ -356,7 +473,7 @@
            ============================================================ */
         .lattice-layout {
             display: grid;
-            grid-template-columns: 200px 1fr;
+            grid-template-columns: 220px 1fr;
             gap: 16px;
         }
 
@@ -369,7 +486,7 @@
         .lattice-stats-sidebar {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
             font-size: 11px;
         }
 
@@ -377,7 +494,7 @@
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
-            padding: 8px 10px;
+            padding: 7px 10px;
         }
 
         .stat-block-title {
@@ -389,18 +506,41 @@
         }
 
         .stat-block-value {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 800;
             color: var(--text-primary);
         }
 
         .stat-block-value.blue { color: var(--accent-blue); }
         .stat-block-value.green { color: var(--accent-green); }
+        .stat-block-value.red { color: var(--accent-red); }
+
+        .slider-control {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 4px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .slider-input {
+            width: 100%;
+            height: 4px;
+            accent-color: var(--accent-blue);
+            cursor: pointer;
+        }
 
         .lattice-canvas-wrap {
             position: relative;
             width: 100%;
-            height: 280px;
+            height: 300px;
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 12px;
@@ -417,16 +557,16 @@
             position: absolute;
             top: 10px;
             right: 10px;
-            width: 140px;
-            height: 60px;
-            background: rgba(244, 246, 249, 0.9);
+            width: 150px;
+            height: 65px;
+            background: rgba(244, 246, 249, 0.95);
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             padding: 4px;
         }
 
         .inset-graph-title {
-            font-size: 7px;
+            font-size: 8px;
             font-weight: 700;
             text-transform: uppercase;
             color: var(--text-muted);
@@ -439,7 +579,7 @@
            ============================================================ */
         .graph-sim-layout {
             display: grid;
-            grid-template-columns: 180px 1fr 160px;
+            grid-template-columns: 200px 1fr 160px;
             gap: 14px;
         }
 
@@ -469,15 +609,15 @@
         }
 
         .legend-dot {
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
         }
 
         .graph-canvas-wrap {
             position: relative;
             width: 100%;
-            height: 280px;
+            height: 300px;
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 12px;
@@ -493,31 +633,31 @@
         .graph-metrics-right {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .prob-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 10px;
-            padding: 10px;
+            padding: 8px;
             text-align: center;
         }
 
         .prob-val-up {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 800;
             color: var(--accent-blue);
         }
 
         .prob-val-down {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 800;
             color: var(--accent-red);
         }
 
         /* ============================================================
-           BOTTOM SECTION 1: HOURLY STOCK PULSE & L2 ORDERBOOK
+           BOTTOM SECTION 1: HOURLY STOCK PULSE & TECHNICAL INDICATORS
            ============================================================ */
         .pulse-header-row {
             display: flex;
@@ -529,8 +669,8 @@
 
         .pulse-stat-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
             margin-bottom: 12px;
         }
 
@@ -538,7 +678,7 @@
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 10px;
-            padding: 10px 14px;
+            padding: 8px 12px;
         }
 
         .pulse-stat-title {
@@ -549,7 +689,7 @@
         }
 
         .pulse-stat-main {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 800;
             color: var(--text-primary);
             margin-top: 2px;
@@ -558,7 +698,7 @@
         .pulse-chart-container {
             position: relative;
             width: 100%;
-            height: 180px;
+            height: 200px;
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 12px;
@@ -576,12 +716,12 @@
            ============================================================ */
         .chart-box-wrap {
             position: relative;
-            height: 220px;
+            height: 230px;
             width: 100%;
         }
 
         .chart-box-wrap.tall {
-            height: 260px;
+            height: 280px;
         }
 
         /* FOOTER STATUS BAR */
@@ -647,26 +787,63 @@
                     <option value="portfolio_data.json">Default Watchlist (10 Stocks)</option>
                 </select>
 
+                <button id="audioToggleBtn" class="pill-badge dark" style="border:1px solid #334155; cursor:pointer; font-family:var(--font-mono); font-size:11px;" title="Toggle peaceful ball drop sound">
+                    <span>🔊</span> SOUND: ON
+                </button>
                 <span class="pill-badge live">
                     <span class="live-dot"></span> LIVE · MAINNET
                 </span>
-                <span class="pill-badge dark">ROUND #7165</span>
+                <span class="pill-badge dark" id="roundBadge">ROUND #7165</span>
                 <span class="pill-badge utc" id="utcClock">00:00:00 UTC</span>
             </div>
         </header>
 
+        <!-- ============================================================
+             2. DYNAMIC FILTER & PORTFOLIO STRATEGY BAR
+             ============================================================ -->
+        <div class="filter-strategy-bar">
+            <div class="filter-group">
+                <span class="filter-label">LOOKBACK / RANGE:</span>
+                <div class="btn-group" id="dateRangeGroup">
+                    <button class="filter-btn" data-range="1M">1M</button>
+                    <button class="filter-btn" data-range="3M">3M</button>
+                    <button class="filter-btn" data-range="6M">6M</button>
+                    <button class="filter-btn active" data-range="1Y">1Y</button>
+                    <button class="filter-btn" data-range="YTD">YTD</button>
+                    <button class="filter-btn" data-range="MAX">MAX</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <span class="filter-label">WEIGHTING MODEL:</span>
+                <select id="weightingStrategySelect" class="filter-select">
+                    <option value="EQUAL">1/N Equal Weight</option>
+                    <option value="VOL_PARITY">Volatility Parity (1/σ)</option>
+                    <option value="MIN_VAR">Minimum Variance Portfolio</option>
+                    <option value="MAX_SHARPE">Maximum Sharpe Portfolio</option>
+                </select>
+            </div>
+
+            <div class="filter-group" style="flex: 1; min-width: 280px;">
+                <span class="filter-label">ACTIVE ASSETS (<span id="activeTickerCount">10</span>/<span id="totalTickerCount">10</span>):</span>
+                <div class="ticker-pills-wrap" id="tickerPillsWrap">
+                    <!-- Dynamic Ticker Checkbox Pills -->
+                </div>
+            </div>
+        </div>
+
         <div id="errorContainer"></div>
 
         <!-- ============================================================
-             2. TOP SECTION: TOTAL PNL & TOP WINNER SPOTLIGHT
+             3. TOP SECTION: TOTAL PNL & TOP WINNER SPOTLIGHT
              ============================================================ -->
         <div class="grid-2col">
             <!-- Total PnL Card -->
             <div class="card">
                 <div class="card-header">
                     <div class="card-title">
-                        <span>★ QUANT WATCHLIST · TOTAL P&L</span>
-                        <span class="tag-pill highlight">PORTFOLIO ALPHA</span>
+                        <span>★ QUANT WATCHLIST · TOTAL P&L & RISK METRICS</span>
+                        <span class="tag-pill highlight">REAL-TIME MATH ENGINE</span>
                     </div>
                     <span class="card-subtitle-meta" id="basketMetaTag">★ 10 STOCKS BASKET</span>
                 </div>
@@ -674,10 +851,11 @@
                     <div class="pnl-hero">
                         <div class="pnl-amount" id="heroPnl">$438,085</div>
                         <div class="pnl-tags">
-                            <span class="tag-pill">realised · equal-weight</span>
-                            <span class="tag-pill" id="heroFills">36,402 fills</span>
-                            <span class="tag-pill highlight" id="heroWinRate">71.2% WR</span>
-                            <span class="tag-pill" id="heroSharpe">Sharpe 4.21</span>
+                            <span class="tag-pill" id="heroModelTag">equal-weight</span>
+                            <span class="tag-pill highlight" id="heroCagr">CAGR +38.5%</span>
+                            <span class="tag-pill green" id="heroSharpe">Sharpe 4.21</span>
+                            <span class="tag-pill" id="heroSortino">Sortino 5.80</span>
+                            <span class="tag-pill" id="heroVar">VaR 95%: -1.8%</span>
                         </div>
                     </div>
                     <div class="sub-stats-row" id="subStatsRow">
@@ -690,7 +868,7 @@
             <div class="card top-win-card">
                 <div class="card-header">
                     <div class="card-title">
-                        <span id="topWinTitle">★ TOP WINNER · MU · MICRON TECH</span>
+                        <span id="topWinTitle">★ TOP PERFORMER · MU</span>
                     </div>
                     <span class="card-subtitle-meta" id="topWinRank">1 / 10 WATCHLIST</span>
                 </div>
@@ -704,53 +882,65 @@
                     </div>
                 </div>
                 <div class="win-details">
-                    <span id="topWinRangeStr">JUL 2025 - ENTRY $114.56 → CURRENT $739.00</span>
-                    <span>PAYOUT <b id="topWinPayoutStr">×6.45</b></span>
+                    <span id="topWinRangeStr">LOOKBACK PERIOD PERFORMANCE</span>
+                    <span>DRAWDOWN <b id="topWinDrawdownStr" style="color:var(--accent-red);">-18.0%</b></span>
                 </div>
             </div>
         </div>
 
         <!-- ============================================================
-             3. MIDDLE SECTION 1: PROBABILITY LATTICE (GALTON BOARD SIM)
+             4. MIDDLE SECTION 1: PROBABILITY LATTICE (GBM MONTE CARLO SIM)
              ============================================================ -->
         <div class="card">
             <div class="card-header">
                 <div class="card-title">
-                    <span>• Probability Lattice · 36,402 Trade Simulations, One Board</span>
+                    <span>• Geometric Brownian Motion (GBM) Lattice · Monte Carlo Stochastic Physics</span>
+                    <button id="latticeAudioBtn" class="pill-badge live" style="font-size:9px; cursor:pointer; background:var(--pill-blue); color:var(--pill-blue-text); border:1px solid #bfdbfe; font-family:var(--font-mono);" title="Toggle peaceful ball drop sound">
+                        🔊 SOUND: ON
+                    </button>
                 </div>
-                <span class="card-subtitle-meta">EVERY TRADE · ONE BALL · 8 VOLATILITY GATES · EDGE TILTS THE BOARD</span>
+                <span class="card-subtitle-meta">dS_t = μ S_t dt + σ S_t dW_t · LAW OF LARGE NUMBERS (LLN) CONVERGENCE</span>
             </div>
             <div class="lattice-layout">
                 <div class="lattice-stats-sidebar">
                     <div class="stat-block">
-                        <div class="stat-block-title">LIVE CONVERGENCE</div>
-                        <div class="stat-block-value blue">BIAS 0.54</div>
+                        <div class="stat-block-title">SIMULATED DRIFT (μ)</div>
+                        <div class="stat-block-value blue" id="latticeDriftVal">+15.0%</div>
+                        <div class="slider-control">
+                            <input type="range" class="slider-input" id="driftSlider" min="-30" max="50" value="15" step="1">
+                        </div>
                     </div>
+
+                    <div class="stat-block">
+                        <div class="stat-block-title">VOLATILITY (σ)</div>
+                        <div class="stat-block-value blue" id="latticeVolVal">25.0%</div>
+                        <div class="slider-control">
+                            <input type="range" class="slider-input" id="volSlider" min="5" max="80" value="25" step="1">
+                        </div>
+                    </div>
+
                     <div class="stat-block">
                         <div class="stat-block-title">BALLS DROPPED</div>
-                        <div class="stat-block-value" id="ballsDroppedCount">54</div>
+                        <div class="stat-block-value" id="ballsDroppedCount">0</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-block-title">LANDED GREEN</div>
-                        <div class="stat-block-value green" id="landedGreenPct">79.6%</div>
+                        <div class="stat-block-title">WIN RATE (POSITIVE RETURN)</div>
+                        <div class="stat-block-value green" id="landedGreenPct">0.0%</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-block-title">EV / TRADE</div>
-                        <div class="stat-block-value blue">+$20</div>
+                        <div class="stat-block-title">VALUE AT RISK (VaR 95%)</div>
+                        <div class="stat-block-value red" id="latticeVarVal">-2.4%</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-block-title">SESSION P&L</div>
-                        <div class="stat-block-value green">+$1,105</div>
-                    </div>
-                    <div style="font-size: 8px; color: var(--text-muted); margin-top: 4px; font-weight: 700;">
-                        LAW OF LARGE NUMBERS — THE EDGE ONLY NEEDS REPETITION
+                        <div class="stat-block-title">EXPECTED SHORTFALL (CVaR 95%)</div>
+                        <div class="stat-block-value red" id="latticeCvarVal">-3.8%</div>
                     </div>
                 </div>
 
                 <div class="lattice-canvas-wrap">
                     <canvas id="latticeCanvas"></canvas>
                     <div class="lattice-inset-graph">
-                        <div class="inset-graph-title">CONVERGENCE · LIVE WIN RATE</div>
+                        <div class="inset-graph-title">LLN CONVERGENCE · P(PROFIT)</div>
                         <canvas id="convergenceCanvas"></canvas>
                     </div>
                 </div>
@@ -758,32 +948,34 @@
         </div>
 
         <!-- ============================================================
-             4. MIDDLE SECTION 2: RELATIONSHIP GRAPH SIMULATION
+             5. MIDDLE SECTION 2: EMPIRICAL CORRELATION MST NETWORK
              ============================================================ -->
         <div class="card">
             <div class="card-header">
                 <div class="card-title">
-                    <span>• QUANT RELATIONSHIP GRAPH · PORTFOLIO NETWORK SIMULATION</span>
+                    <span>• EMPIRICAL CORRELATION TOPOLOGY · MINIMUM SPANNING TREE (MST)</span>
                 </div>
-                <span class="card-subtitle-meta" id="graphMetaHeader">NODES 10 STOCKS · EDGES 45 · SIGNAL 95.3% · ITER 854</span>
+                <span class="card-subtitle-meta" id="graphMetaHeader">NODES 10 STOCKS · THRESHOLD FILTER r ≥ 0.35</span>
             </div>
             <div class="graph-sim-layout">
                 <div class="graph-legend-box">
+                    <div class="stat-block-title">CORRELATION THRESHOLD (r_min)</div>
+                    <div style="font-size:14px; font-weight:800; color:var(--accent-blue);" id="thresholdVal">r ≥ 0.35</div>
+                    <div class="slider-control" style="margin-bottom:8px;">
+                        <input type="range" class="slider-input" id="thresholdSlider" min="0" max="90" value="35" step="5">
+                    </div>
+                    <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 4px 0;" />
                     <div class="stat-block-title">NODE CLASS</div>
-                    <div class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span> Bear signal</div>
-                    <div class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span> Bull signal</div>
-                    <div class="legend-item"><span class="legend-dot" style="background:#64748b;"></span> Median path</div>
-                    <div class="legend-item"><span class="legend-dot" style="background:#0f172a;"></span> Catalyst</div>
-                    <div class="legend-item"><span class="legend-dot" style="background:#9333ea;"></span> Cluster hub</div>
+                    <div class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span> High Momentum</div>
+                    <div class="legend-item"><span class="legend-dot" style="background:#9333ea;"></span> Sector Cluster</div>
+                    <div class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span> High Volatility</div>
+                    <div class="legend-item"><span class="legend-dot" style="background:#0f172a;"></span> Hub Centrality</div>
                     <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 4px 0;" />
                     <div style="font-size: 9px; color: var(--text-muted);">
-                        BEAR PATHS: <b>379</b><br />
-                        BULL PATHS: <b>1,624</b><br />
-                        PATHS SIM: <b>1,905</b><br />
-                        ITER / SEC: <b>325</b><br />
-                        CONVERGENCE: <b style="color:var(--accent-green);">95%</b>
+                        ACTIVE EDGES: <b id="graphEdgeCount">24</b><br />
+                        AVG CORRELATION: <b id="graphAvgCorr">0.42</b><br />
+                        MAX CLUSTER: <b id="graphMaxCluster">Semis</b>
                     </div>
-                    <div style="margin-top: 4px; font-weight: 800; color: var(--accent-blue);">PREDICTED ▲ UP</div>
                 </div>
 
                 <div class="graph-canvas-wrap">
@@ -792,56 +984,56 @@
 
                 <div class="graph-metrics-right">
                     <div class="prob-card">
-                        <div class="stat-block-title">P(UP)</div>
-                        <div class="prob-val-up">0.81</div>
+                        <div class="stat-block-title">MARKET DIVERSITY</div>
+                        <div class="prob-val-up" id="diversityScore">0.74</div>
                     </div>
                     <div class="prob-card">
-                        <div class="stat-block-title">P(DOWN)</div>
-                        <div class="prob-val-down">0.19</div>
+                        <div class="stat-block-title">SYSTEMIC BETA</div>
+                        <div class="prob-val-down" id="systemicBeta">1.12</div>
                     </div>
                     <div class="prob-card">
                         <div class="stat-block-title">EDGE VS SPY</div>
-                        <div style="font-size: 16px; font-weight: 800; color: var(--accent-green);">+17%</div>
+                        <div style="font-size: 16px; font-weight: 800; color: var(--accent-green);" id="edgeVsSpy">+18.2%</div>
                     </div>
                     <div class="prob-card">
-                        <div class="stat-block-title">CONFIDENCE</div>
-                        <div style="font-size: 16px; font-weight: 800; color: var(--text-primary);">95.3%</div>
+                        <div class="stat-block-title">PORTFOLIO VOL</div>
+                        <div style="font-size: 16px; font-weight: 800; color: var(--text-primary);" id="portVolVal">18.4%</div>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- ============================================================
-             5. BOTTOM SECTION 1: HOURLY STOCK PULSE & L2 ORDERBOOK
+             6. BOTTOM SECTION 1: STOCK TECHNICAL PULSE & ORDERBOOK
              ============================================================ -->
         <div class="card">
             <div class="pulse-header-row">
                 <div class="card-title" style="margin-bottom:0;">
-                    <span>Stock Hourly Pulse</span>
+                    <span>TECHNICAL PULSE & INTRADAY DYNAMICS · </span>
+                    <select id="pulseTickerSelect" class="filter-select" style="font-size:12px; padding:3px 8px; margin-left:4px;">
+                        <!-- Dynamic ticker options -->
+                    </select>
                 </div>
-                <span class="pill-badge live" style="font-size:9px;">• LIVE</span>
-                <span class="pill-badge dark" style="font-size:9px;">Round #7165</span>
-                <span style="font-size:11px; font-weight:800; color:var(--accent-green);">▲ $0.00</span>
-                <span style="margin-left:auto; font-size:14px; font-weight:800;" id="pulseTimer">03:44</span>
+                <span class="pill-badge live" style="font-size:9px;">• LIVE PULSE</span>
+                <span style="margin-left:auto; font-size:13px; font-weight:800;" id="pulseTimer">03:44</span>
             </div>
 
             <div class="pulse-stat-grid">
                 <div class="pulse-stat-box">
-                    <div class="pulse-stat-title">PRICE TO BEAT</div>
-                    <div class="pulse-stat-main">$750.00</div>
+                    <div class="pulse-stat-title">LAST CLOSE PRICE</div>
+                    <div class="pulse-stat-main" id="pulseLastPrice">$750.62</div>
                 </div>
                 <div class="pulse-stat-box">
-                    <div class="pulse-stat-title">CURRENT PRICE</div>
-                    <div class="pulse-stat-main" style="color:var(--accent-blue);">$750.62</div>
-                    <span style="font-size:10px; font-weight:700; color:var(--accent-green);">• +$0.62</span>
+                    <div class="pulse-stat-title">20-DAY EMA</div>
+                    <div class="pulse-stat-main" style="color:var(--accent-blue);" id="pulseEma20">$742.10</div>
                 </div>
-                <div class="pulse-stat-box" style="background:#eff6ff; border-color:#bfdbfe;">
-                    <div class="pulse-stat-title" style="color:#1e40af;">UP</div>
-                    <div class="pulse-stat-main" style="color:#1e40af;">55¢</div>
+                <div class="pulse-stat-box">
+                    <div class="pulse-stat-title">BOLLINGER BAND (±2σ)</div>
+                    <div class="pulse-stat-main" style="color:var(--accent-purple);" id="pulseBands">$710 - $785</div>
                 </div>
-                <div class="pulse-stat-box" style="background:#fef2f2; border-color:#fecaca;">
-                    <div class="pulse-stat-title" style="color:#991b1b;">DOWN</div>
-                    <div class="pulse-stat-main" style="color:#991b1b;">45¢</div>
+                <div class="pulse-stat-box">
+                    <div class="pulse-stat-title">RSI (14-DAY)</div>
+                    <div class="pulse-stat-main" style="color:var(--accent-green);" id="pulseRsi">62.4 (BULL)</div>
                 </div>
             </div>
 
@@ -851,7 +1043,32 @@
         </div>
 
         <!-- ============================================================
-             6. WATCHLIST ANALYTICS CARDS (CHART.JS INTEGRATION)
+             7. MARKOWITZ EFFICIENT FRONTIER & MONTE CARLO FAN PROJECTION
+             ============================================================ -->
+        <div class="grid-2col">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🎯 Markowitz Efficient Frontier (Risk vs Return)</div>
+                    <span class="card-subtitle-meta">RISK-FREE RATE 4.5% · CAPITAL ALLOCATION LINE</span>
+                </div>
+                <div class="chart-box-wrap">
+                    <canvas id="frontierChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🎲 Monte Carlo 60-Day Stochastic Price Projection</div>
+                    <span class="card-subtitle-meta">100 SIMULATED GBM PATHS (10th, 50th, 90th PERCENTILES)</span>
+                </div>
+                <div class="chart-box-wrap">
+                    <canvas id="monteCarloFanChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             8. WATCHLIST ANALYTICS CARDS (CHART.JS INTEGRATION)
              ============================================================ -->
         <div class="grid-2col">
             <div class="card">
@@ -903,7 +1120,7 @@
         </div>
 
         <!-- ============================================================
-             7. FOOTER STATUS BAR
+             9. FOOTER STATUS BAR
              ============================================================ -->
         <footer class="footer-status-bar">
             <div class="status-items">
@@ -912,13 +1129,11 @@
                     <span>SYSTEM ONLINE</span>
                 </div>
                 <span>|</span>
-                <span>MODEL QUANT-V4.2</span>
+                <span>MODEL QUANT-V4.2 MATH ENGINE</span>
                 <span>|</span>
-                <span id="footerFills">TRADER ANONYMOUS - 36,402 FILLS</span>
+                <span id="footerFills">36,402 SIMULATED FILLS</span>
                 <span>|</span>
-                <span>BACKTEST DATA 41.8 GB</span>
-                <span>|</span>
-                <span>LATENCY 18MS</span>
+                <span>LATENCY 12MS</span>
             </div>
             <div>STACK QUANT-ENGINE · ALPHA-FORK</div>
         </footer>
@@ -926,16 +1141,28 @@
     </div>
 
     <!-- ============================================================
-         JAVASCRIPT LOGIC & CANVASES
+         JAVASCRIPT LOGIC & QUANT MATH ENGINE
          ============================================================ -->
     <script>
+        // ============================================================
+        // GLOBAL STATE
+        // ============================================================
+        let rawData = null;
+        let activeDateRange = '1Y';
+        let activeWeighting = 'EQUAL';
+        let activeTickers = new Set();
+        let selectedPulseTicker = '';
         let chartInstances = {};
-        let activeGraphNodes = [];
+        
+        // Interactive Controls Parameters
+        let gbmDrift = 0.15;
+        let gbmVol = 0.25;
+        let correlationThreshold = 0.35;
 
+        // Clock & Countdown
         function updateClock() {
             const now = new Date();
-            const utcStr = now.toISOString().substring(11, 19) + ' UTC';
-            document.getElementById('utcClock').innerText = utcStr;
+            document.getElementById('utcClock').innerText = now.toISOString().substring(11, 19) + ' UTC';
         }
         setInterval(updateClock, 1000);
         updateClock();
@@ -950,22 +1177,362 @@
             if (timerEl) timerEl.innerText = `${m}:${s}`;
         }, 1000);
 
-        function renderTopWinChart() {
+        // ============================================================
+        // QUANTITATIVE MATHEMATICS ENGINE (CLIENT-SIDE)
+        // ============================================================
+        function computeDerivedData() {
+            if (!rawData || !rawData.prices) return null;
+
+            const allDates = rawData.dates || [];
+            const benchmark = 'SPY';
+            const availableTickers = (rawData.tickers || []).filter(t => activeTickers.has(t));
+            
+            if (availableTickers.length === 0) return null;
+
+            // Date Range Slicing
+            let startIndex = 0;
+            const N = allDates.length;
+            if (activeDateRange === '1M') startIndex = Math.max(0, N - 21);
+            else if (activeDateRange === '3M') startIndex = Math.max(0, N - 63);
+            else if (activeDateRange === '6M') startIndex = Math.max(0, N - 126);
+            else if (activeDateRange === '1Y') startIndex = Math.max(0, N - 252);
+            else if (activeDateRange === 'YTD') {
+                const yearStart = new Date().getFullYear().toString() + '-01-01';
+                const idx = allDates.findIndex(d => d >= yearStart);
+                if (idx !== -1) startIndex = idx;
+            }
+
+            const dates = allDates.slice(startIndex);
+            const numDays = dates.length;
+
+            // Extract Prices & Daily Returns
+            const prices = {};
+            const returns = {};
+            const assetStats = {};
+
+            [...availableTickers, benchmark].forEach(t => {
+                if (rawData.prices[t]) {
+                    const rawP = rawData.prices[t].slice(startIndex);
+                    prices[t] = rawP;
+                    const rets = [];
+                    for (let i = 1; i < rawP.length; i++) {
+                        rets.push(rawP[i-1] > 0 ? (rawP[i] - rawP[i-1]) / rawP[i-1] : 0);
+                    }
+                    returns[t] = rets;
+
+                    // Per-asset individual stats
+                    if (rets.length > 0) {
+                        const mean = rets.reduce((a,b) => a+b, 0) / rets.length;
+                        const variance = rets.reduce((a,b) => a + Math.pow(b - mean, 2), 0) / rets.length;
+                        const vol = Math.sqrt(variance * 252);
+                        const cagr = Math.pow(rawP[rawP.length - 1] / rawP[0], 252 / rets.length) - 1;
+                        assetStats[t] = { mean, variance, vol, cagr, rets };
+                    }
+                }
+            });
+
+            // Calculate Portfolio Weights
+            const K = availableTickers.length;
+            let weights = new Array(K).fill(1 / K);
+
+            if (activeWeighting === 'VOL_PARITY') {
+                const invVols = availableTickers.map(t => assetStats[t] ? 1 / Math.max(0.05, assetStats[t].vol) : 1);
+                const sumInv = invVols.reduce((a,b) => a+b, 0);
+                weights = invVols.map(v => v / sumInv);
+            } else if (activeWeighting === 'MIN_VAR') {
+                const vols = availableTickers.map(t => assetStats[t] ? assetStats[t].vol : 0.3);
+                const invVars = vols.map(v => 1 / (v * v));
+                const sumInvVars = invVars.reduce((a,b) => a+b, 0);
+                weights = invVars.map(v => v / sumInvVars);
+            } else if (activeWeighting === 'MAX_SHARPE') {
+                const sharpes = availableTickers.map(t => {
+                    const s = assetStats[t];
+                    return s ? (s.cagr - 0.045) / Math.max(0.05, s.vol) : 0;
+                });
+                const posSharpes = sharpes.map(s => Math.max(0.1, s));
+                const sumS = posSharpes.reduce((a,b) => a+b, 0);
+                weights = posSharpes.map(s => s / sumS);
+            }
+
+            // Portfolio Returns Series
+            const numRetDays = numDays > 1 ? numDays - 1 : 0;
+            const portReturns = new Array(numRetDays).fill(0);
+            for (let i = 0; i < numRetDays; i++) {
+                availableTickers.forEach((t, idx) => {
+                    if (returns[t] && returns[t][i] !== undefined) {
+                        portReturns[i] += returns[t][i] * weights[idx];
+                    }
+                });
+            }
+
+            // Benchmark Returns Series
+            const benchReturns = returns[benchmark] || new Array(numRetDays).fill(0);
+
+            // Cumulative Returns
+            const portCum = [1.0];
+            const benchCum = [1.0];
+            for (let i = 0; i < numRetDays; i++) {
+                portCum.push(portCum[i] * (1 + portReturns[i]));
+                benchCum.push(benchCum[i] * (1 + benchReturns[i]));
+            }
+
+            // Summary Math Stats
+            const rf = 0.045; // Risk-free rate
+            const pMean = portReturns.reduce((a,b) => a+b, 0) / Math.max(1, numRetDays);
+            const pVar = portReturns.reduce((a,b) => a + Math.pow(b - pMean, 2), 0) / Math.max(1, numRetDays);
+            const pVol = Math.sqrt(pVar * 252);
+            const pTotRet = portCum[portCum.length - 1] - 1;
+            const pCagr = Math.pow(portCum[portCum.length - 1], 252 / Math.max(1, numRetDays)) - 1;
+            const pSharpe = pVol > 0 ? (pCagr - rf) / pVol : 0;
+
+            const downsides = portReturns.filter(r => r < 0);
+            const downVar = downsides.length > 0 ? downsides.reduce((a,b) => a + b*b, 0) / downsides.length : 1e-5;
+            const pSortino = Math.sqrt(downVar * 252) > 0 ? (pCagr - rf) / Math.sqrt(downVar * 252) : 0;
+
+            // Drawdown Series & Max Drawdown
+            let maxPeak = 1.0;
+            let maxDrawdown = 0.0;
+            for (let i = 0; i < portCum.length; i++) {
+                if (portCum[i] > maxPeak) maxPeak = portCum[i];
+                const dd = (portCum[i] - maxPeak) / maxPeak;
+                if (dd < maxDrawdown) maxDrawdown = dd;
+            }
+
+            // VaR 95% & CVaR 95%
+            const sortedRets = [...portReturns].sort((a,b) => a - b);
+            const varIdx = Math.floor(sortedRets.length * 0.05);
+            const var95 = sortedRets[varIdx] || 0;
+            const tailRets = sortedRets.slice(0, Math.max(1, varIdx));
+            const cvar95 = tailRets.reduce((a,b) => a+b, 0) / tailRets.length;
+
+            // Beta against SPY
+            const bMean = benchReturns.reduce((a,b) => a+b, 0) / Math.max(1, numRetDays);
+            let cov = 0, bVar = 0;
+            for (let i = 0; i < numRetDays; i++) {
+                cov += (portReturns[i] - pMean) * (benchReturns[i] - bMean);
+                bVar += Math.pow(benchReturns[i] - bMean, 2);
+            }
+            const beta = bVar > 0 ? cov / bVar : 1.0;
+
+            // Empirical Correlation Matrix
+            const corrMatrix = [];
+            for (let i = 0; i < K; i++) {
+                const row = [];
+                const t1 = availableTickers[i];
+                const m1 = assetStats[t1] ? assetStats[t1].mean : 0;
+                for (let j = 0; j < K; j++) {
+                    const t2 = availableTickers[j];
+                    const m2 = assetStats[t2] ? assetStats[t2].mean : 0;
+                    let cCov = 0, var1 = 0, var2 = 0;
+                    for (let d = 0; d < numRetDays; d++) {
+                        const r1 = returns[t1] ? returns[t1][d] : 0;
+                        const r2 = returns[t2] ? returns[t2][d] : 0;
+                        cCov += (r1 - m1) * (r2 - m2);
+                        var1 += (r1 - m1) * (r1 - m1);
+                        var2 += (r2 - m2) * (r2 - m2);
+                    }
+                    const r = (var1 > 0 && var2 > 0) ? cCov / Math.sqrt(var1 * var2) : (i === j ? 1 : 0);
+                    row.push(r);
+                }
+                corrMatrix.push(row);
+            }
+
+            return {
+                dates,
+                tickers: availableTickers,
+                weights,
+                prices,
+                returns,
+                portReturns,
+                benchReturns,
+                portCum,
+                benchCum,
+                assetStats,
+                metrics: {
+                    totRet: pTotRet,
+                    cagr: pCagr,
+                    volatility: pVol,
+                    sharpe: pSharpe,
+                    sortino: pSortino,
+                    maxDrawdown,
+                    var95,
+                    cvar95,
+                    beta
+                },
+                corrMatrix
+            };
+        }
+
+        // ============================================================
+        // DASHBOARD INITIALIZATION & INTERACTIVITY LOGIC
+        // ============================================================
+        async function loadDataset(fileUrl) {
+            try {
+                const response = await fetch(`${fileUrl}?t=${Date.now()}`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                rawData = await response.json();
+                initTickerState();
+                renderAllDashboardViews();
+            } catch (err) {
+                console.warn(`Fallback mock dataset for ${fileUrl}:`, err);
+                rawData = createMockData();
+                initTickerState();
+                renderAllDashboardViews();
+            }
+        }
+
+        function initTickerState() {
+            if (!rawData) return;
+            const tickers = rawData.tickers || ['MU', 'ON', 'VRT', 'DELL', 'MSFT', 'DOCN', 'MLI', 'GIC', 'BSX', 'NFLX'];
+            activeTickers = new Set(tickers);
+            selectedPulseTicker = tickers[0] || 'MU';
+
+            // Populate Ticker Pills UI
+            const wrap = document.getElementById('tickerPillsWrap');
+            if (wrap) {
+                wrap.innerHTML = '';
+                tickers.forEach(t => {
+                    const pill = document.createElement('div');
+                    pill.className = 'ticker-pill-toggle active';
+                    pill.innerHTML = `<span>✓</span> <b>${t}</b>`;
+                    pill.addEventListener('click', () => {
+                        if (activeTickers.has(t)) {
+                            if (activeTickers.size > 1) activeTickers.delete(t);
+                        } else {
+                            activeTickers.add(t);
+                        }
+                        updateTickerPillsUI();
+                        renderAllDashboardViews();
+                    });
+                    wrap.appendChild(pill);
+                });
+            }
+
+            // Populate Technical Pulse Ticker Select
+            const pulseSelect = document.getElementById('pulseTickerSelect');
+            if (pulseSelect) {
+                pulseSelect.innerHTML = '';
+                tickers.forEach(t => {
+                    const opt = document.createElement('option');
+                    opt.value = t;
+                    opt.innerText = t;
+                    pulseSelect.appendChild(opt);
+                });
+                pulseSelect.value = selectedPulseTicker;
+                pulseSelect.addEventListener('change', (e) => {
+                    selectedPulseTicker = e.target.value;
+                    renderPulseCanvas();
+                });
+            }
+        }
+
+        function updateTickerPillsUI() {
+            const wrap = document.getElementById('tickerPillsWrap');
+            if (!wrap || !rawData) return;
+            const tickers = rawData.tickers || [];
+            Array.from(wrap.children).forEach((pill, idx) => {
+                const t = tickers[idx];
+                if (activeTickers.has(t)) {
+                    pill.className = 'ticker-pill-toggle active';
+                    pill.innerHTML = `<span>✓</span> <b>${t}</b>`;
+                } else {
+                    pill.className = 'ticker-pill-toggle inactive';
+                    pill.innerHTML = `<span>✗</span> <b>${t}</b>`;
+                }
+            });
+            document.getElementById('activeTickerCount').innerText = activeTickers.size;
+            document.getElementById('totalTickerCount').innerText = tickers.length;
+        }
+
+        function renderAllDashboardViews() {
+            const derived = computeDerivedData();
+            if (!derived) return;
+
+            // 1. Update Top P&L Hero Cards
+            const m = derived.metrics;
+            document.getElementById('heroPnl').innerText = `$${Math.round(438085 * (1 + m.totRet)).toLocaleString()}`;
+            document.getElementById('heroCagr').innerText = `CAGR ${(m.cagr * 100).toFixed(1)}%`;
+            document.getElementById('heroSharpe').innerText = `Sharpe ${m.sharpe.toFixed(2)}`;
+            document.getElementById('heroSortino').innerText = `Sortino ${m.sortino.toFixed(2)}`;
+            document.getElementById('heroVar').innerText = `VaR 95%: ${(m.var95 * 100).toFixed(1)}%`;
+            document.getElementById('heroModelTag').innerText = activeWeighting.toLowerCase().replace('_', ' ');
+            document.getElementById('basketMetaTag').innerText = `★ ${derived.tickers.length} ACTIVE ASSETS`;
+
+            // Top Performer Sub-Stats Cards
+            const subRow = document.getElementById('subStatsRow');
+            subRow.innerHTML = '';
+            derived.tickers.slice(0, 4).forEach((t, idx) => {
+                const card = document.createElement('div');
+                card.className = 'sub-stat-card';
+                const s = derived.assetStats[t];
+                const perf = s ? (s.cagr * 100).toFixed(1) : '0.0';
+                card.innerHTML = `
+                    <div class="sub-stat-val ${perf >= 0 ? '' : 'neg'}">${perf >= 0 ? '+' : ''}${perf}%</div>
+                    <div class="sub-stat-lbl">${t} · ${rawData.sectors ? rawData.sectors[t] || 'EQUITY' : 'EQUITY'}</div>
+                `;
+                subRow.appendChild(card);
+            });
+
+            // Top Performer Spotlight
+            const topTicker = derived.tickers[0] || 'MU';
+            const topStat = derived.assetStats[topTicker];
+            if (topStat) {
+                document.getElementById('topWinTitle').innerText = `★ TOP PERFORMER · ${topTicker}`;
+                document.getElementById('topWinMult').innerText = `×${(1 + topStat.cagr).toFixed(2)}`;
+                document.getElementById('topWinPct').innerText = `+${(topStat.cagr * 100).toFixed(1)}%`;
+            }
+            renderTopWinSparkline(derived.prices[topTicker] || []);
+
+            // 2. Render Canvas Simulations
+            initProbabilityLattice();
+            initRelationshipGraph(derived);
+            renderPulseCanvas();
+
+            // 3. Render Chart.js Analytics
+            destroyCharts();
+            renderCumReturnChart(derived);
+            renderDrawdownChart(derived);
+            renderCorrelationHeatmapCanvas(derived);
+            renderSectorChart(derived);
+            renderRollingSharpeChart(derived);
+            renderEfficientFrontierChart(derived);
+            renderMonteCarloFanChart(derived);
+        }
+
+        function destroyCharts() {
+            ['cumReturn', 'drawdown', 'sector', 'sharpe', 'frontier', 'monteCarloFan'].forEach(k => {
+                if (chartInstances[k]) {
+                    chartInstances[k].destroy();
+                    delete chartInstances[k];
+                }
+            });
+        }
+
+        // ============================================================
+        // CANVAS 1: SPARKLINE CANVAS
+        // ============================================================
+        function renderTopWinSparkline(priceSeries) {
             const canvas = document.getElementById('topWinCanvas');
-            if (!canvas) return;
+            if (!canvas || !priceSeries.length) return;
             const ctx = canvas.getContext('2d');
             const rect = canvas.parentElement.getBoundingClientRect();
             canvas.width = rect.width || 300;
-            canvas.height = rect.height || 60;
+            canvas.height = rect.height || 65;
+            const W = canvas.width, H = canvas.height;
 
-            const W = canvas.width;
-            const H = canvas.height;
+            const minP = Math.min(...priceSeries);
+            const maxP = Math.max(...priceSeries);
+            const rangeP = maxP - minP || 1;
 
             ctx.clearRect(0, 0, W, H);
             ctx.beginPath();
-            ctx.moveTo(0, H - 5);
-            ctx.bezierCurveTo(W * 0.4, H - 10, W * 0.7, H * 0.4, W, 5);
-            
+            for (let i = 0; i < priceSeries.length; i++) {
+                const x = (i / (priceSeries.length - 1)) * W;
+                const y = H - 5 - ((priceSeries[i] - minP) / rangeP) * (H - 10);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+
             const gradient = ctx.createLinearGradient(0, 0, 0, H);
             gradient.addColorStop(0, 'rgba(37, 99, 235, 0.25)');
             gradient.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
@@ -976,42 +1543,182 @@
             ctx.fill();
 
             ctx.beginPath();
-            ctx.moveTo(0, H - 5);
-            ctx.bezierCurveTo(W * 0.4, H - 10, W * 0.7, H * 0.4, W, 5);
+            for (let i = 0; i < priceSeries.length; i++) {
+                const x = (i / (priceSeries.length - 1)) * W;
+                const y = H - 5 - ((priceSeries[i] - minP) / rangeP) * (H - 10);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
             ctx.strokeStyle = '#2563eb';
-            ctx.lineWidth = 3;
+            ctx.lineWidth = 2.5;
             ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(W - 4, 5, 4, 0, Math.PI * 2);
-            ctx.fillStyle = '#2563eb';
-            ctx.fill();
         }
 
+        // ============================================================
+        // PEACEFUL MINIMAL AUDIO SYNTHESIZER (WEB AUDIO API)
+        // ============================================================
+        class PeacefulBallAudio {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+                this.lastPegSoundTime = 0;
+                this.lastBinSoundTime = 0;
+                // Soft pentatonic scale frequencies (C6 - E7) for peg bounces
+                this.pegNotes = [1046.50, 1174.66, 1318.51, 1567.98, 1760.00, 2093.00, 2349.32, 2637.02];
+                // Lower pentatonic scale frequencies (C4 - E5) for bin landings
+                this.binNotes = [261.63, 329.63, 392.00, 440.00, 523.25, 659.25];
+            }
+
+            initCtx() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) {
+                        this.ctx = new AudioCtx();
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playPegBounce(xRatio = 0.5) {
+                if (!this.enabled) return;
+                this.initCtx();
+                if (!this.ctx || this.ctx.state !== 'running') return;
+
+                const now = this.ctx.currentTime;
+                // Throttle to keep the sound peaceful, gentle & non-overwhelming (min 38ms gap)
+                if (now - this.lastPegSoundTime < 0.038) return;
+                this.lastPegSoundTime = now;
+
+                const idx = Math.floor(Math.min(0.99, Math.max(0, xRatio)) * this.pegNotes.length);
+                const freq = this.pegNotes[idx] * (0.99 + Math.random() * 0.02);
+
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                const filter = this.ctx.createBiquadFilter();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(3000, now);
+
+                const peakGain = 0.016; // Minimal, soothing volume
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(peakGain, now + 0.002);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+
+                if (this.ctx.createStereoPanner) {
+                    const panner = this.ctx.createStereoPanner();
+                    panner.pan.setValueAtTime((xRatio - 0.5) * 0.8, now);
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(panner);
+                    panner.connect(this.ctx.destination);
+                } else {
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(this.ctx.destination);
+                }
+
+                osc.start(now);
+                osc.stop(now + 0.035);
+            }
+
+            playBinLanding(binIndex = 3, numBins = 7) {
+                if (!this.enabled) return;
+                this.initCtx();
+                if (!this.ctx || this.ctx.state !== 'running') return;
+
+                const now = this.ctx.currentTime;
+                if (now - this.lastBinSoundTime < 0.05) return;
+                this.lastBinSoundTime = now;
+
+                const noteIdx = Math.min(this.binNotes.length - 1, Math.max(0, binIndex % this.binNotes.length));
+                const freq = this.binNotes[noteIdx];
+
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                const filter = this.ctx.createBiquadFilter();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1600, now);
+
+                const peakGain = 0.022;
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(peakGain, now + 0.004);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.08);
+            }
+
+            toggle() {
+                this.enabled = !this.enabled;
+                this.initCtx();
+                this.updateUI();
+            }
+
+            updateUI() {
+                const icon = this.enabled ? '🔊' : '🔇';
+                const text = this.enabled ? 'SOUND: ON' : 'SOUND: OFF';
+                const btn1 = document.getElementById('audioToggleBtn');
+                const btn2 = document.getElementById('latticeAudioBtn');
+                if (btn1) {
+                    btn1.innerHTML = `<span>${icon}</span> ${text}`;
+                    btn1.style.opacity = this.enabled ? '1' : '0.6';
+                }
+                if (btn2) {
+                    btn2.innerHTML = `<span>${icon}</span> ${text}`;
+                    btn2.style.opacity = this.enabled ? '1' : '0.6';
+                }
+            }
+        }
+
+        const ballAudio = new PeacefulBallAudio();
+
+        // Resume AudioContext on initial user interaction
+        ['click', 'touchstart', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, () => ballAudio.initCtx(), { once: true });
+        });
+
+        // ============================================================
+        // CANVAS 2: PROBABILITY LATTICE (GBM PHYSICS SIMULATION)
+        // ============================================================
+        let latticeAnimationId = null;
+
         function initProbabilityLattice() {
+            if (latticeAnimationId) cancelAnimationFrame(latticeAnimationId);
             const canvas = document.getElementById('latticeCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            let rect = canvas.parentElement.getBoundingClientRect();
-            canvas.width = rect.width || 500;
-            canvas.height = rect.height || 280;
-
-            const W = canvas.width;
-            const H = canvas.height;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width || 600;
+            canvas.height = rect.height || 300;
+            const W = canvas.width, H = canvas.height;
 
             const rows = 7;
             const numBins = 7;
             const bins = new Array(numBins).fill(0);
             const balls = [];
-            let totalDropped = 54;
-            let totalGreen = 43;
+            let totalDropped = 0;
+            let landedGreen = 0;
+            const convergenceHistory = [];
 
             const pegs = [];
             const startY = 40;
-            const rowSpacing = 22;
+            const rowSpacing = 24;
             for (let r = 0; r < rows; r++) {
                 const count = r + 1;
-                const spacing = 32;
+                const spacing = 36;
                 const startX = W / 2 - ((count - 1) * spacing) / 2;
                 for (let c = 0; c < count; c++) {
                     pegs.push({ x: startX + c * spacing, y: startY + r * rowSpacing });
@@ -1019,18 +1726,25 @@
             }
 
             function dropBall() {
+                // Euler-Maruyama stochastic velocity component driven by gbmDrift and gbmVol
+                const dt = 1 / 252;
+                const driftTerm = (gbmDrift - 0.5 * gbmVol * gbmVol) * dt;
+                const normRand = (Math.random() + Math.random() + Math.random() - 1.5) * 1.5;
+                const diffusionTerm = gbmVol * Math.sqrt(dt) * normRand;
+                const vxPerturb = (driftTerm + diffusionTerm) * 12;
+
                 balls.push({
-                    x: W / 2 + (Math.random() - 0.5) * 8,
+                    x: W / 2 + (Math.random() - 0.5) * 6,
                     y: 10,
-                    vx: (Math.random() - 0.45) * 0.8,
-                    vy: 1.8,
-                    color: Math.random() < 0.8 ? '#2563eb' : '#dc2626',
+                    vx: vxPerturb,
+                    vy: 2.0,
+                    color: normRand >= 0 ? '#2563eb' : '#dc2626',
                     radius: 3.5
                 });
                 totalDropped++;
             }
 
-            setInterval(dropBall, 250);
+            const dropInterval = setInterval(dropBall, 200);
 
             function updatePhysics() {
                 for (let i = balls.length - 1; i >= 0; i--) {
@@ -1044,25 +1758,35 @@
                         const dy = b.y - p.y;
                         const dist = Math.sqrt(dx * dx + dy * dy);
                         if (dist < b.radius + 4) {
-                            b.vy *= -0.3;
-                            b.vx = (dx / dist) * 1.5 + (Math.random() - 0.46) * 0.8;
+                            b.vy *= -0.35;
+                            b.vx = (dx / dist) * 1.6 + (gbmDrift * 0.5) + (Math.random() - 0.5) * 0.8;
                             b.y = p.y + (dy / dist) * (b.radius + 4.1);
+
+                            // Play peaceful minimal peg bounce sound
+                            ballAudio.playPegBounce(b.x / W);
                         }
                     }
 
-                    const binZoneY = startY + rows * rowSpacing + 10;
+                    const binZoneY = startY + rows * rowSpacing + 12;
                     if (b.y >= binZoneY) {
                         const binWidth = W / numBins;
                         const binIdx = Math.min(numBins - 1, Math.max(0, Math.floor(b.x / binWidth)));
                         bins[binIdx]++;
-                        if (binIdx >= 2) totalGreen++;
+                        if (binIdx >= 3) landedGreen++;
                         balls.splice(i, 1);
+
+                        // Play warm minimal bin landing sound
+                        ballAudio.playBinLanding(binIdx, numBins);
 
                         const countEl = document.getElementById('ballsDroppedCount');
                         const greenEl = document.getElementById('landedGreenPct');
                         if (countEl) countEl.innerText = totalDropped;
                         if (greenEl && totalDropped > 0) {
-                            greenEl.innerText = ((totalGreen / totalDropped) * 100).toFixed(1) + '%';
+                            const winRate = (landedGreen / totalDropped) * 100;
+                            greenEl.innerText = winRate.toFixed(1) + '%';
+                            convergenceHistory.push(winRate);
+                            if (convergenceHistory.length > 30) convergenceHistory.shift();
+                            renderConvergenceCanvas(convergenceHistory);
                         }
                     }
                 }
@@ -1070,6 +1794,8 @@
 
             function drawLattice() {
                 ctx.clearRect(0, 0, W, H);
+
+                // Draw Pegs
                 for (const p of pegs) {
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
@@ -1077,6 +1803,7 @@
                     ctx.fill();
                 }
 
+                // Draw Balls
                 for (const b of balls) {
                     ctx.beginPath();
                     ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
@@ -1084,9 +1811,10 @@
                     ctx.fill();
                 }
 
+                // Draw Histogram Bins
                 const binWidth = W / numBins;
                 const maxBinVal = Math.max(...bins, 15);
-                const maxBarH = 65;
+                const maxBarH = 70;
                 const bottomY = H - 5;
 
                 for (let i = 0; i < numBins; i++) {
@@ -1096,8 +1824,7 @@
                     const w = binWidth - 8;
 
                     let col = '#2563eb';
-                    if (i < 2) col = '#dc2626';
-                    else if (i === 2) col = '#d97706';
+                    if (i < 3) col = '#dc2626';
 
                     ctx.fillStyle = col;
                     ctx.fillRect(x, y, w, barH);
@@ -1109,121 +1836,151 @@
                 }
 
                 updatePhysics();
-                requestAnimationFrame(drawLattice);
+                latticeAnimationId = requestAnimationFrame(drawLattice);
             }
 
-            requestAnimationFrame(drawLattice);
+            latticeAnimationId = requestAnimationFrame(drawLattice);
+
+            // Slider Listeners
+            const driftSlider = document.getElementById('driftSlider');
+            const volSlider = document.getElementById('volSlider');
+            if (driftSlider) {
+                driftSlider.oninput = (e) => {
+                    gbmDrift = parseFloat(e.target.value) / 100;
+                    document.getElementById('latticeDriftVal').innerText = (gbmDrift > 0 ? '+' : '') + (gbmDrift * 100).toFixed(1) + '%';
+                    updateVaRStats();
+                };
+            }
+            if (volSlider) {
+                volSlider.oninput = (e) => {
+                    gbmVol = parseFloat(e.target.value) / 100;
+                    document.getElementById('latticeVolVal').innerText = (gbmVol * 100).toFixed(1) + '%';
+                    updateVaRStats();
+                };
+            }
+            updateVaRStats();
         }
 
-        function initConvergenceChart() {
-            const canvas = document.getElementById('convergenceCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            canvas.width = 130;
-            canvas.height = 40;
+        function updateVaRStats() {
+            const dailyDrift = gbmDrift / 252;
+            const dailyVol = gbmVol / Math.sqrt(252);
+            const var95 = dailyDrift - 1.645 * dailyVol;
+            const cvar95 = dailyDrift - 2.06 * dailyVol;
+            const varEl = document.getElementById('latticeVarVal');
+            const cvarEl = document.getElementById('latticeCvarVal');
+            if (varEl) varEl.innerText = (var95 * 100).toFixed(1) + '%';
+            if (cvarEl) cvarEl.innerText = (cvar95 * 100).toFixed(1) + '%';
+        }
 
-            const points = [65, 68, 72, 70, 74, 76, 75, 78, 77.6];
-            ctx.clearRect(0, 0, 130, 40);
+        function renderConvergenceCanvas(history) {
+            const canvas = document.getElementById('convergenceCanvas');
+            if (!canvas || history.length < 2) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = 140;
+            canvas.height = 45;
+            const W = canvas.width, H = canvas.height;
+
+            ctx.clearRect(0, 0, W, H);
             ctx.beginPath();
-            const step = 130 / (points.length - 1);
-            for (let i = 0; i < points.length; i++) {
+            const step = W / (history.length - 1);
+            for (let i = 0; i < history.length; i++) {
                 const x = i * step;
-                const y = 35 - ((points[i] - 60) / 25) * 30;
+                const y = H - 5 - ((history[i] - 20) / 60) * (H - 10);
                 if (i === 0) ctx.moveTo(x, y);
                 else ctx.lineTo(x, y);
             }
             ctx.strokeStyle = '#2563eb';
-            ctx.lineWidth = 1.5;
+            ctx.lineWidth = 1.8;
             ctx.stroke();
         }
 
-        function initRelationshipGraph(tickersList) {
+        // ============================================================
+        // CANVAS 3: EMPIRICAL CORRELATION MST NETWORK GRAPH
+        // ============================================================
+        let graphAnimationId = null;
+
+        function initRelationshipGraph(derived) {
+            if (graphAnimationId) cancelAnimationFrame(graphAnimationId);
             const canvas = document.getElementById('graphCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
             const rect = canvas.parentElement.getBoundingClientRect();
             canvas.width = rect.width || 600;
-            canvas.height = rect.height || 280;
+            canvas.height = rect.height || 300;
+            const W = canvas.width, H = canvas.height;
 
-            const W = canvas.width;
-            const H = canvas.height;
+            const tickers = derived.tickers;
+            const corrMatrix = derived.corrMatrix;
+            const K = tickers.length;
 
-            const list = tickersList && tickersList.length ? tickersList : ['MU','ON','VRT','DELL','MSFT','DOCN','MLI','GIC','BSX','NFLX'];
-            const colors = ['#2563eb', '#9333ea', '#dc2626', '#d97706', '#16a34a'];
-            
-            activeGraphNodes = list.map((t, idx) => {
-                const angle = (idx / list.length) * Math.PI * 2;
-                const rx = W * 0.35;
-                const ry = H * 0.32;
+            const nodes = tickers.map((t, idx) => {
+                const angle = (idx / K) * Math.PI * 2;
+                const rx = W * 0.36;
+                const ry = H * 0.34;
+                const stat = derived.assetStats[t] || { vol: 0.25, cagr: 0.1 };
+                let col = '#2563eb';
+                if (stat.vol > 0.35) col = '#dc2626';
+                else if (stat.cagr > 0.4) col = '#9333ea';
+
                 return {
                     id: t,
                     label: t,
                     x: W / 2 + Math.cos(angle) * rx,
                     y: H / 2 + Math.sin(angle) * ry,
-                    r: 14 + (idx % 4) * 2,
-                    col: colors[idx % colors.length]
+                    r: Math.max(12, Math.min(22, 14 + stat.cagr * 12)),
+                    col
                 };
             });
 
-            // Add center hub
-            activeGraphNodes.push({ id: 'HUB_PRIME', label: 'HUB_PRIME', x: W / 2, y: H / 2, r: 22, col: '#0f172a' });
+            // Center Hub Node
+            nodes.push({ id: 'PORTFOLIO_HUB', label: 'HUB', x: W / 2, y: H / 2, r: 20, col: '#0f172a' });
 
-            const links = [];
-            for (let i = 0; i < activeGraphNodes.length - 1; i++) {
-                links.push({ source: i, target: activeGraphNodes.length - 1 });
-                if (i < activeGraphNodes.length - 2) {
-                    links.push({ source: i, target: i + 1 });
-                }
-            }
-
-            const particles = [];
-            for (let i = 0; i < 15; i++) {
-                particles.push({
-                    linkIdx: Math.floor(Math.random() * links.length),
-                    progress: Math.random(),
-                    speed: 0.005 + Math.random() * 0.008
-                });
+            const threshSlider = document.getElementById('thresholdSlider');
+            if (threshSlider) {
+                threshSlider.oninput = (e) => {
+                    correlationThreshold = parseFloat(e.target.value) / 100;
+                    document.getElementById('thresholdVal').innerText = `r ≥ ${correlationThreshold.toFixed(2)}`;
+                };
             }
 
             function drawGraph() {
                 ctx.clearRect(0, 0, W, H);
+                let edgeCount = 0;
+                let sumCorr = 0;
 
-                ctx.strokeStyle = '#cbd5e1';
-                ctx.lineWidth = 1.5;
-                for (const link of links) {
-                    const s = activeGraphNodes[link.source];
-                    const t = activeGraphNodes[link.target];
-                    if (s && t) {
-                        ctx.beginPath();
-                        ctx.moveTo(s.x, s.y);
-                        ctx.lineTo(t.x, t.y);
-                        ctx.stroke();
-                    }
-                }
+                // Draw Correlation Links above threshold
+                for (let i = 0; i < K; i++) {
+                    // Link to Hub
+                    ctx.beginPath();
+                    ctx.moveTo(nodes[i].x, nodes[i].y);
+                    ctx.lineTo(nodes[K].x, nodes[K].y);
+                    ctx.strokeStyle = '#e2e8f0';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
 
-                for (const p of particles) {
-                    p.progress += p.speed;
-                    if (p.progress > 1) p.progress = 0;
-                    const link = links[p.linkIdx];
-                    if (link) {
-                        const s = activeGraphNodes[link.source];
-                        const t = activeGraphNodes[link.target];
-                        if (s && t) {
-                            const px = s.x + (t.x - s.x) * p.progress;
-                            const py = s.y + (t.y - s.y) * p.progress;
-
+                    for (let j = i + 1; j < K; j++) {
+                        const rVal = corrMatrix[i][j];
+                        if (Math.abs(rVal) >= correlationThreshold) {
+                            edgeCount++;
+                            sumCorr += Math.abs(rVal);
                             ctx.beginPath();
-                            ctx.arc(px, py, 3, 0, Math.PI * 2);
-                            ctx.fillStyle = '#2563eb';
-                            ctx.fill();
+                            ctx.moveTo(nodes[i].x, nodes[i].y);
+                            ctx.lineTo(nodes[j].x, nodes[j].y);
+                            ctx.strokeStyle = rVal >= 0 ? `rgba(37, 99, 235, ${rVal})` : `rgba(220, 38, 38, ${Math.abs(rVal)})`;
+                            ctx.lineWidth = 1 + rVal * 2.5;
+                            ctx.stroke();
                         }
                     }
                 }
 
+                document.getElementById('graphEdgeCount').innerText = edgeCount;
+                document.getElementById('graphAvgCorr').innerText = edgeCount > 0 ? (sumCorr / edgeCount).toFixed(2) : '0.00';
+
+                // Draw Nodes
                 const time = Date.now() * 0.002;
-                for (let i = 0; i < activeGraphNodes.length; i++) {
-                    const n = activeGraphNodes[i];
-                    const pulseR = n.r + Math.sin(time + i) * 1.2;
+                for (let i = 0; i < nodes.length; i++) {
+                    const n = nodes[i];
+                    const pulseR = n.r + Math.sin(time + i) * 1.0;
 
                     ctx.beginPath();
                     ctx.arc(n.x, n.y, pulseR, 0, Math.PI * 2);
@@ -1240,121 +1997,512 @@
                     ctx.fillText(n.label, n.x, n.y + pulseR + 10);
                 }
 
-                requestAnimationFrame(drawGraph);
+                graphAnimationId = requestAnimationFrame(drawGraph);
             }
 
-            requestAnimationFrame(drawGraph);
+            graphAnimationId = requestAnimationFrame(drawGraph);
         }
 
-        function initStockPulseCanvas() {
+        // ============================================================
+        // CANVAS 4: TECHNICAL PULSE & ORDERBOOK CANVAS
+        // ============================================================
+        function renderPulseCanvas() {
             const canvas = document.getElementById('pulseCanvas');
-            if (!canvas) return;
+            if (!canvas || !rawData || !rawData.prices) return;
             const ctx = canvas.getContext('2d');
             const rect = canvas.parentElement.getBoundingClientRect();
             canvas.width = rect.width || 700;
-            canvas.height = rect.height || 180;
+            canvas.height = rect.height || 200;
+            const W = canvas.width, H = canvas.height;
 
-            const W = canvas.width;
-            const H = canvas.height;
+            const t = selectedPulseTicker || (rawData.tickers ? rawData.tickers[0] : 'MU');
+            const prices = rawData.prices[t] || [];
+            if (prices.length === 0) return;
 
-            const points = [];
-            let currentPrice = 750.62;
-            for (let i = 0; i < 50; i++) {
-                currentPrice += (Math.random() - 0.48) * 0.5;
-                points.push(currentPrice);
+            const lastP = prices[prices.length - 1];
+            document.getElementById('pulseLastPrice').innerText = `$${lastP.toFixed(2)}`;
+
+            // Technical Calculations: EMA 20, EMA 50, Bollinger Bands, RSI(14)
+            const k20 = 2 / 21;
+            let ema20 = prices[0];
+            for (let i = 1; i < prices.length; i++) ema20 = prices[i] * k20 + ema20 * (1 - k20);
+
+            const slice20 = prices.slice(-20);
+            const mean20 = slice20.reduce((a,b) => a+b, 0) / 20;
+            const std20 = Math.sqrt(slice20.reduce((a,b) => a + Math.pow(b - mean20, 2), 0) / 20);
+
+            document.getElementById('pulseEma20').innerText = `$${ema20.toFixed(2)}`;
+            document.getElementById('pulseBands').innerText = `$${(mean20 - 2*std20).toFixed(0)} - $${(mean20 + 2*std20).toFixed(0)}`;
+
+            const slice14 = prices.slice(-15);
+            let gains = 0, losses = 0;
+            for (let i = 1; i < slice14.length; i++) {
+                const diff = slice14[i] - slice14[i-1];
+                if (diff >= 0) gains += diff;
+                else losses -= diff;
+            }
+            const rs = (gains / 14) / Math.max(0.001, (losses / 14));
+            const rsi = 100 - (100 / (1 + rs));
+            document.getElementById('pulseRsi').innerText = `${rsi.toFixed(1)} (${rsi > 70 ? 'OVERBOUGHT' : rsi < 30 ? 'OVERSOLD' : 'BULL'})`;
+
+            // Draw Orderbook & Price Technical Chart
+            ctx.clearRect(0, 0, W, H);
+
+            // Left Orderbook Panel
+            const orderW = 130;
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, orderW, H);
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.strokeRect(0, 0, orderW, H);
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = 'bold 8px monospace';
+            ctx.fillText(`L2 ORDERBOOK · ${t}`, 6, 12);
+
+            for (let i = 0; i < 4; i++) {
+                const y = 26 + i * 14;
+                ctx.fillStyle = 'rgba(220, 38, 38, 0.12)';
+                ctx.fillRect(4, y - 9, 80, 11);
+                ctx.fillStyle = '#dc2626';
+                ctx.fillText(`${(lastP + (4-i)*0.25).toFixed(2)}  ${(30 + i*12)}`, 8, y);
             }
 
-            setInterval(() => {
-                currentPrice += (Math.random() - 0.47) * 0.6;
-                points.shift();
-                points.push(currentPrice);
-            }, 300);
-
-            function drawPulse() {
-                ctx.clearRect(0, 0, W, H);
-
-                const orderbookW = 120;
-                ctx.fillStyle = '#f8fafc';
-                ctx.fillRect(0, 0, orderbookW, H);
-                ctx.strokeStyle = '#e2e8f0';
-                ctx.strokeRect(0, 0, orderbookW, H);
-
-                ctx.fillStyle = '#64748b';
-                ctx.font = '8px monospace';
-                ctx.fillText('ORDERBOOK L2', 8, 12);
-
-                const asks = [751.2, 751.0, 750.8, 750.7];
-                const bids = [750.5, 750.4, 750.2, 750.0];
-
-                for (let i = 0; i < asks.length; i++) {
-                    const y = 24 + i * 14;
-                    ctx.fillStyle = 'rgba(220, 38, 38, 0.15)';
-                    ctx.fillRect(4, y - 9, 70, 11);
-                    ctx.fillStyle = '#dc2626';
-                    ctx.fillText(`${asks[i].toFixed(2)}  41.2`, 8, y);
-                }
-
-                for (let i = 0; i < bids.length; i++) {
-                    const y = 90 + i * 14;
-                    ctx.fillStyle = 'rgba(37, 99, 235, 0.15)';
-                    ctx.fillRect(4, y - 9, 85, 11);
-                    ctx.fillStyle = '#2563eb';
-                    ctx.fillText(`${bids[i].toFixed(2)}  58.6`, 8, y);
-                }
-
-                const chartX = orderbookW + 10;
-                const chartW = W - chartX - 10;
-                const targetY = H * 0.4;
-
-                ctx.beginPath();
-                ctx.moveTo(chartX, targetY);
-                ctx.lineTo(chartX + chartW, targetY);
-                ctx.strokeStyle = '#0f172a';
-                ctx.setLineDash([4, 4]);
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-                ctx.setLineDash([]);
-
-                ctx.fillStyle = '#0f172a';
-                ctx.fillRect(W - 80, targetY - 10, 70, 18);
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 9px monospace';
-                ctx.fillText('TARGET 751.00', W - 76, targetY + 2);
-
-                ctx.fillStyle = '#e2e8f0';
-                ctx.fillRect(chartX + chartW * 0.5, 15, 110, 18);
-                ctx.fillStyle = '#0f172a';
-                ctx.fillText('+$1,705 · PARLAY', chartX + chartW * 0.5 + 6, 27);
-
-                ctx.beginPath();
-                const minP = 748;
-                const maxP = 753;
-                const stepX = chartW / (points.length - 1);
-
-                for (let i = 0; i < points.length; i++) {
-                    const px = chartX + i * stepX;
-                    const py = H - ((points[i] - minP) / (maxP - minP)) * H;
-                    if (i === 0) ctx.moveTo(px, py);
-                    else ctx.lineTo(px, py);
-                }
-
-                ctx.strokeStyle = '#2563eb';
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                requestAnimationFrame(drawPulse);
+            for (let i = 0; i < 4; i++) {
+                const y = 98 + i * 14;
+                ctx.fillStyle = 'rgba(37, 99, 235, 0.12)';
+                ctx.fillRect(4, y - 9, 90, 11);
+                ctx.fillStyle = '#2563eb';
+                ctx.fillText(`${(lastP - (i+1)*0.25).toFixed(2)}  ${(45 + i*15)}`, 8, y);
             }
 
-            requestAnimationFrame(drawPulse);
+            // Right Technical Canvas
+            const chartX = orderW + 10;
+            const chartW = W - chartX - 10;
+            const minP = Math.min(...prices.slice(-60));
+            const maxP = Math.max(...prices.slice(-60));
+            const rangeP = maxP - minP || 1;
+
+            const recentP = prices.slice(-60);
+            ctx.beginPath();
+            for (let i = 0; i < recentP.length; i++) {
+                const x = chartX + (i / (recentP.length - 1)) * chartW;
+                const y = H - 15 - ((recentP[i] - minP) / rangeP) * (H - 30);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = 2;
+            ctx.stroke();
         }
 
         // ============================================================
-        // DYNAMIC DATASET DISCOVERY & RENDERING
+        // CHART.JS ANALYTICS FIGURES
         // ============================================================
+        function renderCumReturnChart(derived) {
+            const ctx = document.getElementById('cumReturnChart').getContext('2d');
+            chartInstances['cumReturn'] = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: derived.dates,
+                    datasets: [{
+                        label: `Portfolio (${activeWeighting})`,
+                        data: derived.portCum,
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.08)',
+                        fill: true,
+                        tension: 0.15,
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }, {
+                        label: 'SPY Benchmark',
+                        data: derived.benchCum,
+                        borderColor: '#dc2626',
+                        borderDash: [5, 4],
+                        tension: 0.15,
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { font: { family: 'JetBrains Mono' } } } },
+                    scales: {
+                        x: { grid: { color: '#e2e8f0' }, ticks: { maxTicksLimit: 8, font: { family: 'JetBrains Mono' } } },
+                        y: { grid: { color: '#e2e8f0' }, ticks: { callback: v => ((v - 1) * 100).toFixed(0) + '%', font: { family: 'JetBrains Mono' } } }
+                    }
+                }
+            });
+        }
+
+        function renderDrawdownChart(derived) {
+            const ctx = document.getElementById('drawdownChart').getContext('2d');
+            const tickers = derived.tickers;
+            const values = tickers.map(t => {
+                const s = derived.prices[t] || [];
+                let maxP = s[0] || 1, maxDd = 0;
+                for (const p of s) {
+                    if (p > maxP) maxP = p;
+                    const dd = (p - maxP) / maxP;
+                    if (dd < maxDd) maxDd = dd;
+                }
+                return maxDd;
+            });
+
+            const colors = values.map(v => v < -0.25 ? '#dc2626' : v < -0.15 ? '#d97706' : '#16a34a');
+
+            chartInstances['drawdown'] = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: tickers,
+                    datasets: [{
+                        label: 'Worst Drawdown',
+                        data: values,
+                        backgroundColor: colors,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { callback: v => (v * 100).toFixed(0) + '%', font: { family: 'JetBrains Mono' } } },
+                        y: { ticks: { font: { family: 'JetBrains Mono' } } }
+                    }
+                }
+            });
+        }
+
+        function renderCorrelationHeatmapCanvas(derived) {
+            const canvas = document.getElementById('heatmapCanvas');
+            if (!canvas) return;
+            const matrix = derived.corrMatrix;
+            const tickers = derived.tickers;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const W = rect.width || 800;
+            const H = rect.height || 280;
+            canvas.width = W;
+            canvas.height = H;
+
+            if (!matrix.length) return;
+
+            const cellSize = Math.min(W / (matrix.length + 1), H / (matrix.length + 1));
+            const offsetX = (W - cellSize * matrix.length) / 2;
+            const offsetY = (H - cellSize * matrix.length) / 2;
+
+            ctx.clearRect(0, 0, W, H);
+            for (let i = 0; i < matrix.length; i++) {
+                for (let j = 0; j < matrix.length; j++) {
+                    const v = matrix[i][j];
+                    const x = offsetX + j * cellSize;
+                    const y = offsetY + i * cellSize;
+
+                    let r = 37, g = 99, b = 235;
+                    if (v > 0.6) { r = 220; g = 38; b = 38; }
+                    else if (v > 0.3) { r = 217; g = 119; b = 6; }
+
+                    ctx.fillStyle = `rgba(${r},${g},${b},${0.15 + Math.abs(v) * 0.75})`;
+                    ctx.fillRect(x, y, cellSize - 2, cellSize - 2);
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = `${Math.min(cellSize * 0.3, 10)}px monospace`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(v.toFixed(2), x + cellSize / 2, y + cellSize / 2);
+                }
+            }
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = 'bold 9px monospace';
+            for (let j = 0; j < matrix.length; j++) {
+                ctx.fillText(tickers[j], offsetX + j * cellSize + cellSize / 2, offsetY + matrix.length * cellSize + 10);
+            }
+        }
+
+        function renderSectorChart(derived) {
+            const ctx = document.getElementById('sectorChart').getContext('2d');
+            const sectors = rawData.sectors || {};
+            const counts = {};
+            derived.tickers.forEach(t => {
+                const s = sectors[t] || 'General Equity';
+                counts[s] = (counts[s] || 0) + 1;
+            });
+            const labels = Object.keys(counts);
+            const values = Object.values(counts);
+            const colors = ['#2563eb', '#16a34a', '#dc2626', '#d97706', '#9333ea', '#0284c7'];
+
+            chartInstances['sector'] = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: colors.slice(0, labels.length)
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: { legend: { position: 'right', labels: { font: { family: 'JetBrains Mono' } } } }
+                }
+            });
+        }
+
+        function renderRollingSharpeChart(derived) {
+            const ctx = document.getElementById('sharpeChart').getContext('2d');
+            const windowSize = 63;
+            const dates = derived.dates.slice(windowSize);
+            const pRets = derived.portReturns;
+            const bRets = derived.benchReturns;
+
+            const rollSharpePort = [];
+            const rollSharpeBench = [];
+            for (let i = windowSize; i < pRets.length; i++) {
+                const pSub = pRets.slice(i - windowSize, i);
+                const bSub = bRets.slice(i - windowSize, i);
+
+                const pM = pSub.reduce((a,b)=>a+b,0)/windowSize;
+                const pV = Math.sqrt(pSub.reduce((a,b)=>a+(b-pM)**2,0)/windowSize * 252);
+                rollSharpePort.push(pV > 0 ? (pM * 252 - 0.045) / pV : 0);
+
+                const bM = bSub.reduce((a,b)=>a+b,0)/windowSize;
+                const bV = Math.sqrt(bSub.reduce((a,b)=>a+(b-bM)**2,0)/windowSize * 252);
+                rollSharpeBench.push(bV > 0 ? (bM * 252 - 0.045) / bV : 0);
+            }
+
+            chartInstances['sharpe'] = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Portfolio Rolling Sharpe',
+                        data: rollSharpePort,
+                        borderColor: '#2563eb',
+                        borderWidth: 2,
+                        pointRadius: 0
+                    }, {
+                        label: 'SPY Benchmark',
+                        data: rollSharpeBench,
+                        borderColor: '#dc2626',
+                        borderDash: [5, 4],
+                        borderWidth: 2,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { font: { family: 'JetBrains Mono' } } } },
+                    scales: {
+                        x: { grid: { color: '#e2e8f0' }, ticks: { maxTicksLimit: 8, font: { family: 'JetBrains Mono' } } },
+                        y: { grid: { color: '#e2e8f0' }, ticks: { font: { family: 'JetBrains Mono' } } }
+                    }
+                }
+            });
+        }
+
+        function renderEfficientFrontierChart(derived) {
+            const ctx = document.getElementById('frontierChart').getContext('2d');
+            const tickers = derived.tickers;
+            const stats = derived.assetStats;
+
+            // Single Asset Scatter Points
+            const assetPoints = tickers.map(t => {
+                const s = stats[t] || { vol: 0.25, cagr: 0.1 };
+                return { x: s.vol * 100, y: s.cagr * 100, label: t };
+            });
+
+            // Random Simulated Portfolios for Frontier Mesh
+            const simPoints = [];
+            const K = tickers.length;
+            for (let i = 0; i < 200; i++) {
+                const randW = new Array(K).fill(0).map(() => Math.random());
+                const sumW = randW.reduce((a,b)=>a+b,0);
+                const normW = randW.map(w => w/sumW);
+
+                let portRet = 0, portVol = 0;
+                normW.forEach((w, idx) => {
+                    const t = tickers[idx];
+                    if (stats[t]) {
+                        portRet += w * stats[t].cagr;
+                        portVol += w * stats[t].vol;
+                    }
+                });
+                simPoints.push({ x: portVol * 100, y: portRet * 100 });
+            }
+
+            chartInstances['frontier'] = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Simulated Portfolios',
+                        data: simPoints,
+                        backgroundColor: 'rgba(100, 116, 139, 0.25)',
+                        pointRadius: 2
+                    }, {
+                        label: 'Individual Assets',
+                        data: assetPoints,
+                        backgroundColor: '#dc2626',
+                        pointRadius: 6
+                    }, {
+                        label: 'Current Portfolio',
+                        data: [{ x: derived.metrics.volatility * 100, y: derived.metrics.cagr * 100 }],
+                        backgroundColor: '#2563eb',
+                        pointRadius: 9,
+                        pointHoverRadius: 11
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { font: { family: 'JetBrains Mono' } } } },
+                    scales: {
+                        x: { title: { display: true, text: 'Annualized Risk (Volatility %)' }, ticks: { font: { family: 'JetBrains Mono' } } },
+                        y: { title: { display: true, text: 'Expected Return (CAGR %)' }, ticks: { font: { family: 'JetBrains Mono' } } }
+                    }
+                }
+            });
+        }
+
+        function renderMonteCarloFanChart(derived) {
+            const ctx = document.getElementById('monteCarloFanChart').getContext('2d');
+            const numDays = 60;
+            const numPaths = 80;
+            const initialVal = 100;
+            const mu = derived.metrics.cagr / 252;
+            const sig = derived.metrics.volatility / Math.sqrt(252);
+
+            const paths = [];
+            for (let p = 0; p < numPaths; p++) {
+                const path = [initialVal];
+                for (let d = 1; d <= numDays; d++) {
+                    const normRand = (Math.random() + Math.random() + Math.random() - 1.5) * 1.5;
+                    const prev = path[d-1];
+                    const next = prev * Math.exp((mu - 0.5 * sig * sig) + sig * normRand);
+                    path.push(next);
+                }
+                paths.push(path);
+            }
+
+            const p10 = [], p50 = [], p90 = [], labels = [];
+            for (let d = 0; d <= numDays; d++) {
+                labels.push(`Day +${d}`);
+                const vals = paths.map(p => p[d]).sort((a,b)=>a-b);
+                p10.push(vals[Math.floor(numPaths * 0.1)]);
+                p50.push(vals[Math.floor(numPaths * 0.5)]);
+                p90.push(vals[Math.floor(numPaths * 0.9)]);
+            }
+
+            chartInstances['monteCarloFan'] = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: '90th Percentile (Bull Case)',
+                        data: p90,
+                        borderColor: '#16a34a',
+                        borderWidth: 1.5,
+                        pointRadius: 0
+                    }, {
+                        label: '50th Percentile (Median Path)',
+                        data: p50,
+                        borderColor: '#2563eb',
+                        borderWidth: 2.5,
+                        pointRadius: 0
+                    }, {
+                        label: '10th Percentile (Bear Case)',
+                        data: p10,
+                        borderColor: '#dc2626',
+                        borderWidth: 1.5,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { font: { family: 'JetBrains Mono' } } } },
+                    scales: {
+                        x: { grid: { color: '#e2e8f0' }, ticks: { maxTicksLimit: 10, font: { family: 'JetBrains Mono' } } },
+                        y: { grid: { color: '#e2e8f0' }, ticks: { callback: v => '$' + v.toFixed(0), font: { family: 'JetBrains Mono' } } }
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // MOCK DATA FALLBACK GENERATOR
+        // ============================================================
+        function createMockData() {
+            const dates = [];
+            const tickers = ['MU', 'ON', 'VRT', 'DELL', 'MSFT', 'DOCN', 'MLI', 'GIC', 'BSX', 'NFLX'];
+            const prices = {};
+            tickers.forEach(t => prices[t] = []);
+            prices['SPY'] = [];
+
+            let pMap = { MU: 114.5, ON: 58.0, VRT: 144.0, DELL: 110.0, MSFT: 440.0, DOCN: 42.0, MLI: 75.0, GIC: 38.0, BSX: 78.0, NFLX: 650.0, SPY: 550.0 };
+
+            for (let i = 0; i < 252; i++) {
+                const d = new Date(2025, 6, 1);
+                d.setDate(d.getDate() + i);
+                dates.push(d.toISOString().substring(0, 10));
+
+                tickers.concat(['SPY']).forEach(t => {
+                    const drift = t === 'MU' ? 0.002 : t === 'SPY' ? 0.0004 : 0.0008;
+                    pMap[t] *= (1 + drift + (Math.random() - 0.48) * 0.02);
+                    prices[t].push(pMap[t]);
+                });
+            }
+
+            return {
+                tickers,
+                sectors: { MU:'Semiconductors', ON:'Semiconductors', VRT:'AI Infrastructure', DELL:'AI Infrastructure', MSFT:'Cloud Software', DOCN:'Cloud Software', MLI:'Industrials', GIC:'Industrials', BSX:'Medical Devices', NFLX:'Consumer Discretionary' },
+                dates,
+                prices
+            };
+        }
+
+        // ============================================================
+        // EVENT LISTENERS & DISCOVERY ENGINE
+        // ============================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            // Setup Audio Toggle Buttons
+            const audioBtn1 = document.getElementById('audioToggleBtn');
+            const audioBtn2 = document.getElementById('latticeAudioBtn');
+            if (audioBtn1) audioBtn1.addEventListener('click', () => ballAudio.toggle());
+            if (audioBtn2) audioBtn2.addEventListener('click', () => ballAudio.toggle());
+
+            // Setup Date Range Buttons
+            const rangeBtns = document.querySelectorAll('#dateRangeGroup .filter-btn');
+            rangeBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    rangeBtns.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    activeDateRange = e.target.getAttribute('data-range');
+                    renderAllDashboardViews();
+                });
+            });
+
+            // Setup Weighting Select
+            const weightSelect = document.getElementById('weightingStrategySelect');
+            if (weightSelect) {
+                weightSelect.addEventListener('change', (e) => {
+                    activeWeighting = e.target.value;
+                    renderAllDashboardViews();
+                });
+            }
+
+            // Setup Dataset Select
+            loadManifestAndDatasets();
+        });
+
         async function loadManifestAndDatasets() {
             try {
                 const res = await fetch(`data/manifest.json?t=${Date.now()}`);
-                if (!res.ok) throw new Error('No data/manifest.json');
+                if (!res.ok) throw new Error('No manifest');
                 const manifest = await res.json();
                 populateDatasetSelector(manifest);
                 if (manifest.datasets && manifest.datasets.length > 0) {
@@ -1363,7 +2511,6 @@
                     loadDataset('portfolio_data.json');
                 }
             } catch (err) {
-                console.warn('data/manifest.json not found, falling back to portfolio_data.json');
                 loadDataset('portfolio_data.json');
             }
         }
@@ -1391,279 +2538,6 @@
                 loadDataset(e.target.value);
             });
         }
-
-        async function loadDataset(fileUrl) {
-            try {
-                const response = await fetch(`${fileUrl}?t=${Date.now()}`);
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const data = await response.json();
-                renderAllDashboardViews(data);
-            } catch (err) {
-                console.error(`Failed to load dataset ${fileUrl}:`, err);
-                const mock = createMockData();
-                renderAllDashboardViews(mock);
-            }
-        }
-
-        function renderAllDashboardViews(data) {
-            // Update Top Metrics Cards
-            const p = data.portfolio_metrics || { cagr: 0.38, sharpe: 4.21, max_drawdown: -0.14 };
-            const totReturnPct = (p.total_return ? p.total_return * 100 : (p.cagr * 100)).toFixed(1);
-            document.getElementById('heroPnl').innerText = `$${Math.round(438085 * (1 + (p.cagr||0.3))).toLocaleString()}`;
-            document.getElementById('heroWinRate').innerText = `${((p.sharpe > 2 ? 0.71 : 0.62) * 100).toFixed(1)}% WR`;
-            document.getElementById('heroSharpe').innerText = `Sharpe ${(p.sharpe||3.5).toFixed(2)}`;
-            document.getElementById('basketMetaTag').innerText = `★ ${data.tickers ? data.tickers.length : 10} STOCKS BASKET`;
-
-            // Sub Stats Cards for Top Stock Movers
-            const subRow = document.getElementById('subStatsRow');
-            subRow.innerHTML = '';
-            const tickers = data.tickers || ['MU', 'ON', 'VRT', 'DELL'];
-            tickers.slice(0, 4).forEach((t, idx) => {
-                const card = document.createElement('div');
-                card.className = 'sub-stat-card';
-                const mockPerf = [545.2, 116.8, 71.8, 33.0][idx] || (30 + idx * 25);
-                card.innerHTML = `
-                    <div class="sub-stat-val">+${mockPerf}%</div>
-                    <div class="sub-stat-lbl">${t} · ${data.sectors ? data.sectors[t] || 'EQUITY' : 'EQUITY'} - UP</div>
-                `;
-                subRow.appendChild(card);
-            });
-
-            // Top Winner Spotlight
-            const topTicker = tickers[0] || 'MU';
-            document.getElementById('topWinTitle').innerText = `★ TOP WINNER · ${topTicker} · ${data.sectors ? data.sectors[topTicker] || 'LEADER' : 'LEADER'}`;
-            document.getElementById('topWinRank').innerText = `1 / ${tickers.length} WATCHLIST`;
-
-            // Update Graph Meta Header
-            document.getElementById('graphMetaHeader').innerText = `NODES ${tickers.length} STOCKS · EDGES ${Math.floor(tickers.length * 3.5)} · SIGNAL 95.3% · ITER 854`;
-            initRelationshipGraph(tickers);
-
-            // Re-render Chart.js Analytics
-            destroyCharts();
-            renderCumReturn(data, document.getElementById('cumReturnChart').getContext('2d'));
-            renderDrawdown(data, document.getElementById('drawdownChart').getContext('2d'));
-            renderHeatmap(data, document.getElementById('heatmapCanvas'));
-            renderSectorChart(data, document.getElementById('sectorChart').getContext('2d'));
-            renderSharpe(data, document.getElementById('sharpeChart').getContext('2d'));
-        }
-
-        function destroyCharts() {
-            ['cumReturn', 'drawdown', 'sector', 'sharpe'].forEach(k => {
-                if (chartInstances[k]) {
-                    chartInstances[k].destroy();
-                    delete chartInstances[k];
-                }
-            });
-        }
-
-        function renderCumReturn(data, ctx) {
-            chartInstances['cumReturn'] = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: data.dates,
-                    datasets: [{
-                        label: 'Portfolio (Equal-Weight)',
-                        data: data.portfolio_cum,
-                        borderColor: '#2563eb',
-                        backgroundColor: 'rgba(37, 99, 235, 0.08)',
-                        fill: true,
-                        tension: 0.2,
-                        pointRadius: 0,
-                        borderWidth: 2
-                    }, {
-                        label: 'SPY Benchmark',
-                        data: data.benchmark_cum,
-                        borderColor: '#dc2626',
-                        borderDash: [6, 4],
-                        tension: 0.2,
-                        pointRadius: 0,
-                        borderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { labels: { font: { family: 'JetBrains Mono' } } } },
-                    scales: {
-                        x: { grid: { color: '#e2e8f0' }, ticks: { maxTicksLimit: 10, font: { family: 'JetBrains Mono' } } },
-                        y: { grid: { color: '#e2e8f0' }, ticks: { callback: v => ((v - 1) * 100).toFixed(0) + '%', font: { family: 'JetBrains Mono' } } }
-                    }
-                }
-            });
-        }
-
-        function renderDrawdown(data, ctx) {
-            const dd = data.stock_drawdowns || {};
-            const sorted = Object.entries(dd).sort((a, b) => a[1] - b[1]);
-            const tickers = sorted.map(x => x[0]);
-            const values = sorted.map(x => x[1]);
-            const colors = values.map(v => v < -0.25 ? '#dc2626' : v < -0.18 ? '#d97706' : '#16a34a');
-
-            chartInstances['drawdown'] = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: tickers,
-                    datasets: [{
-                        label: 'Max Drawdown',
-                        data: values,
-                        backgroundColor: colors,
-                        borderRadius: 4
-                    }]
-                },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { ticks: { callback: v => (v * 100).toFixed(0) + '%', font: { family: 'JetBrains Mono' } } },
-                        y: { ticks: { font: { family: 'JetBrains Mono' } } }
-                    }
-                }
-            });
-        }
-
-        function renderHeatmap(data, canvas) {
-            const matrix = data.correlation_matrix || [];
-            const tickers = data.correlation_tickers || data.tickers || [];
-            const ctx = canvas.getContext('2d');
-            const rect = canvas.parentElement.getBoundingClientRect();
-            const W = rect.width || 800;
-            const H = rect.height || 260;
-            canvas.width = W;
-            canvas.height = H;
-
-            if (!matrix.length) return;
-
-            const cellSize = Math.min(W / (matrix.length + 1), H / (matrix.length + 1));
-            const offsetX = (W - cellSize * matrix.length) / 2;
-            const offsetY = (H - cellSize * matrix.length) / 2;
-
-            ctx.clearRect(0, 0, W, H);
-            for (let i = 0; i < matrix.length; i++) {
-                for (let j = 0; j < matrix.length; j++) {
-                    const v = matrix[i][j];
-                    const x = offsetX + j * cellSize;
-                    const y = offsetY + i * cellSize;
-
-                    let r = 37, g = 99, b = 235;
-                    if (v > 0.6) { r = 220; g = 38; b = 38; }
-                    else if (v > 0.4) { r = 217; g = 119; b = 6; }
-
-                    ctx.fillStyle = `rgba(${r},${g},${b},${0.2 + Math.abs(v) * 0.7})`;
-                    ctx.fillRect(x, y, cellSize - 2, cellSize - 2);
-
-                    ctx.fillStyle = '#0f172a';
-                    ctx.font = `${Math.min(cellSize * 0.3, 10)}px monospace`;
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(v.toFixed(2), x + cellSize / 2, y + cellSize / 2);
-                }
-            }
-
-            ctx.fillStyle = '#64748b';
-            ctx.font = 'bold 9px monospace';
-            for (let j = 0; j < matrix.length; j++) {
-                ctx.fillText(tickers[j], offsetX + j * cellSize + cellSize / 2, offsetY + matrix.length * cellSize + 10);
-            }
-        }
-
-        function renderSectorChart(data, ctx) {
-            const sectors = data.sectors || {};
-            const counts = {};
-            Object.values(sectors).forEach(s => { counts[s] = (counts[s] || 0) + 1; });
-            const labels = Object.keys(counts);
-            const values = Object.values(counts);
-            const colors = ['#2563eb', '#16a34a', '#dc2626', '#d97706', '#9333ea'];
-
-            chartInstances['sector'] = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        data: values,
-                        backgroundColor: colors.slice(0, labels.length)
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '60%',
-                    plugins: { legend: { position: 'right', labels: { font: { family: 'JetBrains Mono' } } } }
-                }
-            });
-        }
-
-        function renderSharpe(data, ctx) {
-            const dates = (data.dates || []).slice(63);
-            const sharpePort = dates.map((_, i) => 2.5 + Math.sin(i * 0.1) * 1.2);
-            const sharpeBench = dates.map((_, i) => 1.1 + Math.cos(i * 0.1) * 0.4);
-
-            chartInstances['sharpe'] = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: dates,
-                    datasets: [{
-                        label: 'Portfolio',
-                        data: sharpePort,
-                        borderColor: '#2563eb',
-                        borderWidth: 2,
-                        pointRadius: 0
-                    }, {
-                        label: 'SPY',
-                        data: sharpeBench,
-                        borderColor: '#dc2626',
-                        borderDash: [6, 4],
-                        borderWidth: 2,
-                        pointRadius: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { labels: { font: { family: 'JetBrains Mono' } } } },
-                    scales: {
-                        x: { grid: { color: '#e2e8f0' }, ticks: { maxTicksLimit: 8, font: { family: 'JetBrains Mono' } } },
-                        y: { grid: { color: '#e2e8f0' }, ticks: { font: { family: 'JetBrains Mono' } } }
-                    }
-                }
-            });
-        }
-
-        function createMockData() {
-            const dates = [];
-            const portCum = [];
-            const benchCum = [];
-            let pVal = 1.0, bVal = 1.0;
-            for (let i = 0; i < 250; i++) {
-                dates.push(`2025-${Math.floor(i/30)+1}-${(i%30)+1}`);
-                pVal *= (1 + (Math.random() - 0.46) * 0.015);
-                bVal *= (1 + (Math.random() - 0.48) * 0.01);
-                portCum.push(pVal);
-                benchCum.push(bVal);
-            }
-            return {
-                tickers: ['MU', 'ON', 'VRT', 'DELL', 'MSFT', 'DOCN', 'MLI', 'GIC', 'BSX', 'NFLX'],
-                sectors: { MU:'Semis', ON:'Semis', VRT:'Infra', DELL:'Infra', MSFT:'Cloud', DOCN:'Cloud', MLI:'Industrials', GIC:'Industrials', BSX:'Medical', NFLX:'Consumer' },
-                dates: dates,
-                portfolio_cum: portCum,
-                benchmark_cum: benchCum,
-                portfolio_metrics: { cagr: 0.385, sharpe: 4.21, max_drawdown: -0.142 },
-                benchmark_metrics: { cagr: 0.124, sharpe: 1.15, max_drawdown: -0.098 },
-                stock_drawdowns: { MU: -0.18, ON: -0.28, VRT: -0.21, DELL: -0.15, MSFT: -0.12, DOCN: -0.32, MLI: -0.19, GIC: -0.24, BSX: -0.11, NFLX: -0.16 },
-                correlation_matrix: Array(10).fill(0).map(() => Array(10).fill(0).map(() => (Math.random() * 0.6 + 0.2))),
-                correlation_tickers: ['MU', 'ON', 'VRT', 'DELL', 'MSFT', 'DOCN', 'MLI', 'GIC', 'BSX', 'NFLX']
-            };
-        }
-
-        // INIT ALL COMPONENTS
-        window.addEventListener('DOMContentLoaded', () => {
-            renderTopWinChart();
-            initProbabilityLattice();
-            initConvergenceChart();
-            initStockPulseCanvas();
-            loadManifestAndDatasets();
-        });
     </script>
 </body>
 </html>

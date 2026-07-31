@@ -8,7 +8,6 @@ import yfinance as yf
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-import seaborn as sns
 from datetime import datetime, timedelta
 import json
 import warnings
@@ -62,32 +61,61 @@ portfolio_cum = (1 + portfolio_returns).cumprod()
 benchmark_cum = (1 + benchmark_returns).cumprod()
 
 # Performance metrics
-def calculate_metrics(returns, cum_returns):
-    total_return = cum_returns.iloc[-1] - 1
-    cagr = (cum_returns.iloc[-1]) ** (252 / len(returns)) - 1 if len(returns) > 0 else 0
-    volatility = returns.std() * np.sqrt(252)
-    sharpe = (returns.mean() * 252) / (returns.std() * np.sqrt(252)) if returns.std() > 0 else 0
-    max_drawdown = ((cum_returns / cum_returns.expanding().max()) - 1).min()
+def calculate_metrics(returns, cum_returns, b_returns=None):
+    ret_clean = returns.dropna()
+    total_return = cum_returns.iloc[-1] - 1 if len(cum_returns) > 0 else 0
+    cagr = (cum_returns.iloc[-1]) ** (252 / len(ret_clean)) - 1 if len(ret_clean) > 0 else 0
+    volatility = ret_clean.std() * np.sqrt(252) if len(ret_clean) > 0 else 0
+    sharpe = (ret_clean.mean() * 252) / (ret_clean.std() * np.sqrt(252)) if ret_clean.std() > 0 else 0
+    
+    downside = ret_clean[ret_clean < 0]
+    down_std = downside.std() * np.sqrt(252) if len(downside) > 0 else 1e-6
+    sortino = (ret_clean.mean() * 252) / down_std if down_std > 0 else 0
+    
+    max_drawdown = ((cum_returns / cum_returns.expanding().max()) - 1).min() if len(cum_returns) > 0 else 0
+    var_95 = np.percentile(ret_clean, 5) if len(ret_clean) > 0 else 0
+    below_var = ret_clean[ret_clean <= var_95]
+    cvar_95 = below_var.mean() if len(below_var) > 0 else var_95
+    
+    beta = 1.0
+    if b_returns is not None and b_returns.std() > 0:
+        cov = np.cov(ret_clean, b_returns.dropna())
+        if cov.shape == (2, 2) and cov[1, 1] > 0:
+            beta = float(cov[0, 1] / cov[1, 1])
+            
     return {
-        'total_return': total_return,
-        'cagr': cagr,
-        'volatility': volatility,
-        'sharpe': sharpe,
-        'max_drawdown': max_drawdown
+        'total_return': float(np.nan_to_num(total_return)),
+        'cagr': float(np.nan_to_num(cagr)),
+        'volatility': float(np.nan_to_num(volatility)),
+        'sharpe': float(np.nan_to_num(sharpe)),
+        'sortino': float(np.nan_to_num(sortino)),
+        'max_drawdown': float(np.nan_to_num(max_drawdown)),
+        'var_95': float(np.nan_to_num(var_95)),
+        'cvar_95': float(np.nan_to_num(cvar_95)),
+        'beta': float(np.nan_to_num(beta))
     }
 
-portfolio_metrics = calculate_metrics(portfolio_returns, portfolio_cum)
-benchmark_metrics = calculate_metrics(benchmark_returns, benchmark_cum)
+portfolio_metrics = calculate_metrics(portfolio_returns, portfolio_cum, benchmark_returns)
+benchmark_metrics = calculate_metrics(benchmark_returns, benchmark_cum, benchmark_returns)
 
-# Individual stock drawdowns
+# Individual stock metrics and drawdowns
 stock_drawdowns = {}
+stock_metrics = {}
+returns_dict = {}
+
 for ticker in TICKERS:
-    cum = (1 + df[ticker].pct_change()).cumprod()
+    s_ret = df[ticker].pct_change().fillna(0)
+    returns_dict[ticker] = [float(np.nan_to_num(v)) for v in s_ret.tolist()]
+    cum = (1 + s_ret).cumprod()
     dd = ((cum / cum.expanding().max()) - 1).min()
-    stock_drawdowns[ticker] = dd
+    stock_drawdowns[ticker] = float(np.nan_to_num(dd))
+    stock_metrics[ticker] = calculate_metrics(s_ret, cum, benchmark_returns)
+
+if BENCHMARK in df.columns:
+    returns_dict[BENCHMARK] = [float(np.nan_to_num(v)) for v in benchmark_returns.fillna(0).tolist()]
 
 # Correlation matrix
-corr_matrix = df[TICKERS].pct_change().corr()
+corr_matrix = df[TICKERS].pct_change().corr().fillna(0)
 
 # Sector mapping
 SECTORS = {
@@ -136,10 +164,16 @@ ax1.set_ylim(bottom=0.5)
 
 # 2. Correlation Heatmap
 ax2 = plt.subplot(3, 2, 2)
-mask = np.triu(np.ones_like(corr_matrix, dtype=bool))
-sns.heatmap(corr_matrix, mask=mask, annot=True, fmt='.2f', cmap='RdYlGn_r',
-            center=0, square=True, linewidths=0.5, cbar_kws={'shrink': 0.8},
-            ax=ax2, vmin=-0.5, vmax=1.0)
+cax = ax2.imshow(corr_matrix.values, cmap='RdYlGn_r', vmin=-0.5, vmax=1.0)
+fig.colorbar(cax, ax=ax2, shrink=0.8)
+ax2.set_xticks(range(len(TICKERS)))
+ax2.set_yticks(range(len(TICKERS)))
+ax2.set_xticklabels(TICKERS, rotation=45, ha='right')
+ax2.set_yticklabels(TICKERS)
+for i in range(len(TICKERS)):
+    for j in range(len(TICKERS)):
+        val = corr_matrix.values[i, j]
+        ax2.text(j, i, f"{val:.2f}", ha='center', va='center', color='black', fontsize=8)
 ax2.set_title('Correlation Heatmap (Daily Returns)', fontsize=12, fontweight='bold')
 
 # 3. Individual Drawdown Bar Chart
@@ -184,15 +218,16 @@ ax6 = plt.subplot(3, 2, 6)
 monthly_returns = df[TICKERS + [BENCHMARK]].resample('ME').apply(lambda x: (1 + x.pct_change()).prod() - 1)
 monthly_returns_clean = monthly_returns.dropna()
 if not monthly_returns_clean.empty:
-    # Create a pivot table for heatmap: months x tickers
     months = monthly_returns_clean.index.strftime('%b %Y')
     ticker_list = TICKERS + [BENCHMARK]
-    heatmap_data = monthly_returns_clean[ticker_list].T
-    sns.heatmap(heatmap_data, annot=True, fmt='.1%', cmap='RdYlGn', center=0,
-                cbar_kws={'shrink': 0.6}, ax=ax6, xticklabels=months)
+    heatmap_data = monthly_returns_clean[ticker_list].T.values
+    im = ax6.imshow(heatmap_data, cmap='RdYlGn', center=0)
+    fig.colorbar(im, ax=ax6, shrink=0.6)
+    ax6.set_xticks(range(len(months)))
+    ax6.set_xticklabels(months, rotation=45, ha='right')
+    ax6.set_yticks(range(len(ticker_list)))
+    ax6.set_yticklabels(ticker_list)
     ax6.set_title('Monthly Returns Heatmap', fontsize=12, fontweight='bold')
-    ax6.set_xlabel('Month')
-    ax6.set_ylabel('Ticker')
 
 plt.tight_layout()
 plt.savefig('portfolio_analysis.png', dpi=150, bbox_inches='tight')
@@ -206,11 +241,13 @@ if PRELOAD_DATA:
         'tickers': TICKERS,
         'sectors': SECTORS,
         'dates': df.index.strftime('%Y-%m-%d').tolist(),
-        'prices': {t: df[t].tolist() for t in TICKERS + [BENCHMARK]},
-        'portfolio_cum': portfolio_cum.tolist(),
-        'benchmark_cum': benchmark_cum.tolist(),
+        'prices': {t: [float(np.nan_to_num(v)) for v in df[t].tolist()] for t in TICKERS + [BENCHMARK]},
+        'returns': returns_dict,
+        'portfolio_cum': [float(np.nan_to_num(v)) for v in portfolio_cum.tolist()],
+        'benchmark_cum': [float(np.nan_to_num(v)) for v in benchmark_cum.tolist()],
         'portfolio_metrics': portfolio_metrics,
         'benchmark_metrics': benchmark_metrics,
+        'stock_metrics': stock_metrics,
         'stock_drawdowns': stock_drawdowns,
         'correlation_matrix': corr_matrix.values.tolist(),
         'correlation_tickers': list(corr_matrix.columns)
